@@ -5,7 +5,10 @@ export const navLinks = [
   { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "blogs", label: "Blogs", href: "/blogs" },
   { id: "contact", label: "Contact" },
 ];
 
-export const navSectionIds = navLinks.map((link) => link.id);
+export const navSectionIds = navLinks
+  .filter((link) => !link.href)
+  .map((link) => link.id);

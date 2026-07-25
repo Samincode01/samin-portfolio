@@ -24,7 +24,12 @@ const sizes = {
 
 function shouldUseNextLink(href, { download, external }) {
   if (download || external) return false;
-  return href.startsWith("/#") || href.startsWith("/projects/");
+  return (
+    href.startsWith("/#") ||
+    href.startsWith("/projects/") ||
+    href === "/blogs" ||
+    href.startsWith("/blogs/")
+  );
 }
 
 export default function ButtonLink({

@@ -6,6 +6,7 @@ import Education from "@/components/education/Education";
 import Experience from "@/components/experience/Experience";
 import Services from "@/components/services/Services";
 import Projects from "@/components/projects/Projects";
+import FeaturedBlogs from "@/components/blogs/FeaturedBlogs";
 import Contact from "@/components/contact/Contact";
 
 export default function Home() {
@@ -20,6 +21,7 @@ export default function Home() {
         <Experience />
         <Services />
         <Projects />
+        <FeaturedBlogs />
         <Contact />
       </main>
     </>

@@ -1,0 +1,120 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { HiArrowLeft, HiOutlineClock } from "react-icons/hi2";
+import { FiCalendar, FiUser } from "react-icons/fi";
+import Navbar from "@/components/navbar/Navbar";
+import OptimizedImage from "@/components/ui/OptimizedImage";
+import Container from "@/components/ui/Container";
+import TechBadge from "@/components/ui/TechBadge";
+import ButtonLink from "@/components/ui/ButtonLink";
+import { blogsData, getBlogBySlug } from "@/data/blogs";
+
+type BlogDetailsPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return blogsData.map((blog) => ({ slug: blog.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: BlogDetailsPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = getBlogBySlug(slug);
+
+  if (!blog) {
+    return { title: "Blog Not Found" };
+  }
+
+  return {
+    title: `${blog.title} | MD RIEAD MIA`,
+    description: blog.excerpt,
+  };
+}
+
+export default async function BlogDetailsPage({ params }: BlogDetailsPageProps) {
+  const { slug } = await params;
+  const blog = getBlogBySlug(slug);
+
+  if (!blog) {
+    notFound();
+  }
+
+  return (
+    <>
+      <Navbar />
+      <main className="overflow-x-hidden bg-[#1f242d] text-white">
+        <article>
+          <div className="relative isolate min-h-[240px] overflow-hidden sm:min-h-[320px] lg:min-h-[420px]">
+            <OptimizedImage
+              src={blog.image}
+              alt={blog.title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1f242d] via-[#1f242d]/75 to-[#1f242d]/35" />
+
+            <Container className="absolute inset-x-0 bottom-0 z-10 px-4 pb-8 sm:px-6 sm:pb-10 lg:px-10">
+              <TechBadge className="bg-[#1f242d]/70 backdrop-blur-sm">
+                {blog.category}
+              </TechBadge>
+              <h1 className="mt-3 max-w-4xl break-words text-2xl font-bold sm:text-4xl lg:text-5xl">
+                {blog.title}
+              </h1>
+            </Container>
+          </div>
+
+          <Container className="px-4 py-8 sm:px-6 sm:py-12 lg:px-10 lg:py-14">
+            <ButtonLink
+              href="/blogs"
+              variant="outline"
+              size="sm"
+              className="mb-6 px-5 sm:mb-8"
+            >
+              <HiArrowLeft size={16} />
+              Back to Blogs
+            </ButtonLink>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#9ca3af]">
+              <span className="inline-flex items-center gap-1.5">
+                <FiUser size={14} aria-hidden="true" />
+                {blog.author}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FiCalendar size={14} aria-hidden="true" />
+                {blog.publishDate}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <HiOutlineClock size={15} aria-hidden="true" />
+                {blog.readingTime}
+              </span>
+            </div>
+
+            <div className="mt-8 space-y-5 sm:mt-10">
+              {blog.fullContent.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="max-w-3xl text-sm leading-7 text-[#cfd5de] sm:text-[15px] sm:leading-8"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <div className="mt-10 sm:mt-12">
+              <h2 className="text-lg font-bold sm:text-xl">Tags</h2>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {blog.tags.map((tag) => (
+                  <TechBadge key={tag}>{tag}</TechBadge>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </article>
+      </main>
+    </>
+  );
+}
