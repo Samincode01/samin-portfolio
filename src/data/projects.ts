@@ -11,6 +11,7 @@ export type Project = {
   technologies: string[];
   liveUrl: string;
   githubClientUrl: string;
+  githubServerUrl: string;
 };
 
 export const projectsData: Project[] = [
