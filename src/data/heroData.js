@@ -6,7 +6,7 @@ export const heroData = {
   designation: "Frontend Developer",
   introduction:
     "I craft clean, responsive, and high-performing web interfaces with modern frontend technologies. Focused on pixel-perfect UI, smooth user experiences, and turning thoughtful designs into reliable production-ready products.",
-  image: "/images/hero.png",
+  image: "/images/hero.jpg",
   resumeUrl: "/resume/resume.pdf",
   hireMeHref: "/#contact",
   socials: socialsData.map(({ id, label, href, icon }) => ({

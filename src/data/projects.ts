@@ -15,151 +15,110 @@ export type Project = {
 
 export const projectsData: Project[] = [
   {
-    id: "portfolio-website",
-    name: "Personal Portfolio Website",
+    id: "fitverse",
+    name: "FitVerse - Fitness Management SaaS",
     description:
-      "A dark-themed personal portfolio with smooth scrolling, reusable sections, and a pixel-perfect Figma-based layout.",
+      "A full-stack fitness management platform featuring role-based dashboards, trainer booking, memberships, and a community forum.",
     detailedDescription:
-      "This personal portfolio website was built to present professional identity, skills, and selected work in a clean single-page experience. The interface follows a dark visual system with cyan accents, reusable section components, and carefully matched spacing from the source design. Navigation supports smooth scrolling and active-state highlighting, while project cards connect to dedicated detail pages for deeper context.",
+      "FitVerse is a modern fitness management SaaS application built with the MERN stack. It provides separate experiences for members, trainers, and administrators through secure role-based authentication. Members can browse trainers, book available slots, purchase memberships, and participate in community discussions. Trainers manage schedules and clients, while administrators oversee users, trainers, memberships, and platform activities through a dedicated dashboard.",
     challenges: [
-      "Matching Figma spacing, typography, and accent colors with pixel-level consistency across breakpoints.",
-      "Keeping components small and reusable without overengineering the page structure.",
-      "Balancing sticky navigation behavior with section scroll-spy accuracy on different screen sizes.",
+      "Implementing secure role-based authentication and route protection using Firebase Authentication and JWT.",
+      "Designing scalable dashboards with different permissions for members, trainers, and administrators.",
+      "Managing complex data relationships between trainers, bookings, memberships, forums, and users."
     ],
     futureImprovements: [
-      "Add subtle entrance animations for section content and project cards.",
-      "Integrate a lightweight CMS for project updates without code changes.",
-      "Expand accessibility audits and keyboard-first navigation refinements.",
-    ],
-    image: "/images/projects/project-1.png",
-    banner: "/images/projects/project-1.png",
-    category: "Web Design",
-    technologies: ["Next.js", "Tailwind CSS", "DaisyUI", "React Icons"],
-    liveUrl: "https://example.com",
-    githubClientUrl: "https://github.com/",
-  },
-  {
-    id: "ecommerce-storefront",
-    name: "E-Commerce Storefront",
-    description:
-      "A responsive product browsing experience with clean cards, category filters, and a modern checkout-ready UI structure.",
-    detailedDescription:
-      "The e-commerce storefront focuses on product discovery and conversion-friendly layout patterns. It includes product cards, category grouping, and a responsive grid that adapts from mobile to desktop. The UI emphasizes clarity, fast scanning, and consistent visual hierarchy so shoppers can evaluate products quickly.",
-    challenges: [
-      "Designing product cards that remain readable with variable title lengths and badge combinations.",
-      "Maintaining filter and category UI clarity without crowding the mobile viewport.",
-      "Structuring local product data so the UI can scale to additional categories later.",
-    ],
-    futureImprovements: [
-      "Add cart state, wishlist interactions, and product quick-view modals.",
-      "Introduce search and sorting controls for larger catalogs.",
-      "Connect checkout flow placeholders to a real payment provider.",
+      "Integrate online payment gateways such as Stripe for memberships.",
+      "Add real-time notifications for bookings and trainer approvals.",
+      "Implement workout tracking and personalized fitness analytics."
     ],
     image: "/images/projects/project-2.png",
     banner: "/images/projects/project-2.png",
-    category: "Web Development",
-    technologies: ["React", "JavaScript", "Tailwind CSS"],
-    liveUrl: "https://example.com",
-    githubClientUrl: "https://github.com/",
+    category: "Full Stack Web Application",
+    technologies: [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Firebase",
+      "JWT"
+    ],
+    liveUrl: "https://fitverse-client.vercel.app/",
+    githubClientUrl: "https://github.com/Samincode01/fitverse-client",
+    githubServerUrl: "https://github.com/Samincode01/fitverse-server"
   },
+
   {
-    id: "admin-dashboard",
-    name: "Analytics Admin Dashboard",
+    id: "drivefleet",
+    name: "DriveFleet - Car Rental Platform",
     description:
-      "An admin dashboard concept featuring charts-ready panels, summary cards, and a structured sidebar navigation layout.",
+      "A full-stack car rental platform with secure authentication, vehicle management, booking system, and responsive dashboards.",
     detailedDescription:
-      "This analytics dashboard concept organizes operational insights into summary cards, chart panels, and a clear navigation shell. The layout prioritizes scannable metrics and modular panel composition so teams can monitor performance at a glance while keeping the interface calm and structured.",
+      "DriveFleet is a responsive car rental platform that allows users to browse available vehicles, reserve cars, and manage bookings. Administrators can add, update, and manage vehicles while monitoring reservations through a dedicated dashboard. The application emphasizes clean UI, secure authentication, and scalable backend architecture using the MERN stack.",
     challenges: [
-      "Creating a dense information layout that still feels breathable and readable.",
-      "Aligning panel proportions so charts and KPI cards feel balanced across breakpoints.",
-      "Defining reusable panel patterns for future metric modules.",
+      "Implementing secure JWT authentication for protected routes.",
+      "Building a responsive booking workflow across multiple devices.",
+      "Managing vehicle availability and booking state efficiently."
     ],
     futureImprovements: [
-      "Wire live chart libraries with real-time data refresh.",
-      "Add role-based views for admin and analyst users.",
-      "Include export actions for reports and filtered datasets.",
+      "Integrate online payments for reservations.",
+      "Add vehicle reviews and ratings.",
+      "Implement email confirmations and booking notifications."
     ],
     image: "/images/projects/project-3.png",
     banner: "/images/projects/project-3.png",
-    category: "Web Development",
-    technologies: ["Next.js", "React", "Recharts"],
-    liveUrl: "https://example.com",
-    githubClientUrl: "https://github.com/",
+    category: "Full Stack Web Application",
+    technologies: [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Firebase",
+      "JWT"
+    ],
+    liveUrl: "https://drivefleet-client-eight-sooty.vercel.app/",
+    githubClientUrl: "https://github.com/Samincode01/drivefleet-client",
+    githubServerUrl: "https://github.com/Samincode01/drivefleet-server"
   },
-  {
-    id: "task-manager",
-    name: "Task Manager App",
-    description:
-      "A productivity interface for organizing tasks with status groups, priority tags, and a mobile-friendly workspace design.",
-    detailedDescription:
-      "The task manager app UI helps users organize work by status and priority. Cards, tags, and grouped lists make daily planning intuitive, while the responsive layout keeps the workspace usable on phones and desktops. Local data structures support quick iteration without backend complexity.",
-    challenges: [
-      "Representing task status and priority clearly without visual clutter.",
-      "Preserving usability for create/edit flows on smaller screens.",
-      "Designing empty and filled states that still feel intentional.",
-    ],
-    futureImprovements: [
-      "Add drag-and-drop board interactions between status columns.",
-      "Support reminders, due dates, and recurring tasks.",
-      "Introduce collaborative task sharing and activity history.",
-    ],
-    image: "/images/projects/project-4.png",
-    banner: "/images/projects/project-4.png",
-    category: "App UI",
-    technologies: ["React", "Local Storage", "CSS"],
-    liveUrl: "https://example.com",
-    githubClientUrl: "https://github.com/",
-  },
-  {
-    id: "startup-landing",
-    name: "Startup Landing Page",
-    description:
-      "A high-converting landing page layout with hero CTA, feature highlights, and polished section rhythm for product launches.",
-    detailedDescription:
-      "This startup landing page is structured for product storytelling and conversion. It includes a strong hero CTA, feature sections, and a visual rhythm designed to guide visitors from value proposition to action. The implementation focuses on responsive composition and crisp visual hierarchy.",
-    challenges: [
-      "Keeping the first viewport focused while still communicating product value quickly.",
-      "Balancing marketing copy length with clean section spacing.",
-      "Ensuring CTA contrast and hierarchy remain consistent in dark theme.",
-    ],
-    futureImprovements: [
-      "Add social proof modules such as testimonials and logos.",
-      "Introduce A/B-ready CTA variants for conversion testing.",
-      "Integrate newsletter capture with validation and toast feedback.",
-    ],
-    image: "/images/projects/project-5.png",
-    banner: "/images/projects/project-5.png",
-    category: "Web Design",
-    technologies: ["HTML", "Tailwind CSS", "JavaScript"],
-    liveUrl: "https://example.com",
-    githubClientUrl: "https://github.com/",
-  },
-  {
-    id: "blog-cms",
-    name: "Blog CMS Frontend",
-    description:
-      "A content-focused frontend for blog publishing with article cards, category badges, and readable typography hierarchy.",
-    detailedDescription:
-      "The blog CMS frontend emphasizes readability and content discovery. Article cards, category badges, and typographic hierarchy help readers browse posts efficiently. The UI is prepared for markdown-driven content and modular page sections that can grow with additional editorial features.",
-    challenges: [
-      "Designing article cards that remain elegant with uneven excerpt lengths.",
-      "Maintaining strong reading contrast while preserving the dark portfolio aesthetic.",
-      "Organizing category and metadata presentation without visual noise.",
-    ],
-    futureImprovements: [
-      "Add article detail templates with related posts and share actions.",
-      "Support author profiles and estimated reading time.",
-      "Introduce search and tag filtering for larger content libraries.",
-    ],
-    image: "/images/projects/project-6.png",
-    banner: "/images/projects/project-6.png",
-    category: "Web Development",
-    technologies: ["Next.js", "Markdown", "DaisyUI"],
-    liveUrl: "https://example.com",
-    githubClientUrl: "https://github.com/",
-  },
-];
 
+  {
+    id: "techbazaar",
+    name: "TechBazaar - Electronics E-Commerce",
+    description:
+      "A full-stack e-commerce platform for buying and selling electronics with authentication, shopping cart, and admin management.",
+    detailedDescription:
+      "TechBazaar is a modern e-commerce platform built with the MERN stack. Users can browse electronic products, search by category, manage shopping carts, and place orders through a responsive interface. Administrators have access to dashboards for managing products, users, and orders, providing a complete online shopping solution with secure authentication and RESTful APIs.",
+    challenges: [
+      "Creating a scalable product management system with CRUD operations.",
+      "Developing a responsive shopping experience across desktop and mobile devices.",
+      "Implementing secure authentication and protected admin functionality."
+    ],
+    futureImprovements: [
+      "Add Stripe payment gateway integration.",
+      "Implement wishlist and product comparison features.",
+      "Introduce order tracking and personalized product recommendations."
+    ],
+    image: "/images/projects/project-1.png",
+    banner: "/images/projects/project-1.png",
+    category: "Full Stack E-Commerce",
+    technologies: [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Firebase",
+      "JWT"
+    ],
+    liveUrl: "https://techbazaar-rosy.vercel.app",
+    githubClientUrl: "https://github.com/Samincode01/techbazaar-client",
+    githubServerUrl: "https://github.com/Samincode01/techbazaar-server"
+  }
+];
 export function getProjectById(id: string): Project | undefined {
   return projectsData.find((project) => project.id === id);
 }

@@ -1,9 +1,9 @@
 export const aboutProfile = {
-  image: "/images/profile.png",
+  image: "/images/profile.jpg",
   name: "TARIF HASAN SAMIN",
   role: "Frontend Developer",
   education: "Bachelor of Science",
-  meta: "April 18 - May 24",
+  meta: "2024 - 2028",
 };
 
 export const aboutTabs = [
