@@ -3,7 +3,7 @@ export const educationData = [
     id: "bsc",
     degree: "Bachelor of Science in CSE",
     institute: "Pabna University of Science & Technology",
-    session: "2021 - Present",
+    session: "2025 - Present",
     cgpa: "CGPA 3.83 / 4.00",
     description:
       "Focused on software engineering, web technologies, and modern application development. Building strong foundations in algorithms, databases, and full-stack project work.",
