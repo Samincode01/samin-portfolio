@@ -20,7 +20,7 @@ export const educationData = [
   {
     id: "ssc",
     degree: "Secondary School Certificate (SSC)",
-    institute: "Colllectorate Public School and College, Thakurgaon",
+    institute: "Collectorate Public School and College, Thakurgaon",
     session: "2013 - 2021",
     cgpa: "GPA 5.00 / 5.00",
     description:
