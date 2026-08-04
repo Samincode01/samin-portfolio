@@ -1,0 +1,149 @@
+import java.util.Scanner;
+
+interface PowerGenerator {
+    void generatePower();
+}
+
+class SolarPlant {
+
+    protected String plantName;
+    protected int plantId;
+    private double capacity;
+
+    SolarPlant(String plantName, int plantId, double capacity) {
+        this.plantName = plantName;
+        this.plantId = plantId;
+        this.capacity = capacity;
+    }
+
+    public double getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(double capacity) {
+        this.capacity = capacity;
+    }
+}
+
+abstract class RenewablePlant extends SolarPlant implements PowerGenerator {
+
+    protected double efficiency;
+
+    RenewablePlant(String plantName, int plantId,
+                   double capacity, double efficiency) {
+
+        super(plantName, plantId, capacity);
+        this.efficiency = efficiency;
+    }
+
+    abstract void calculateOutput();
+
+    void display() {
+        System.out.println("Plant Name : " + plantName);
+        System.out.println("Plant ID : " + plantId);
+        System.out.println("Capacity : " + getCapacity() + " kW");
+    }
+}
+
+class RooftopSolar extends RenewablePlant {
+
+    RooftopSolar(String plantName, int plantId,
+                 double capacity, double efficiency) {
+
+        super(plantName, plantId, capacity, efficiency);
+    }
+
+    @Override
+    public void generatePower() {
+        System.out.println("Generating Power from Rooftop Solar");
+    }
+
+    @Override
+    void calculateOutput() {
+        System.out.println("Power Output : " + (getCapacity() * efficiency) + " kWh");
+    }
+}
+
+class SolarFarm extends RenewablePlant {
+
+    private int panels;
+
+    SolarFarm(String plantName, int plantId,
+              double capacity, double efficiency,
+              int panels) {
+
+        super(plantName, plantId, capacity, efficiency);
+        this.panels = panels;
+    }
+
+    @Override
+    public void generatePower() {
+        System.out.println("Generating Power from Solar Farm");
+    }
+
+    @Override
+    void calculateOutput() {
+        System.out.println("Power Output : " + (getCapacity() * efficiency) + " kWh");
+        System.out.println("Panels : " + panels);
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("========== SOLAR POWER GENERATION SYSTEM ==========");
+
+        System.out.print("\nEnter Rooftop Plant Name: ");
+        String name1 = input.nextLine();
+
+        System.out.print("Plant ID: ");
+        int id1 = input.nextInt();
+
+        System.out.print("Capacity(kW): ");
+        double cap1 = input.nextDouble();
+
+        System.out.print("Efficiency: ");
+        double eff1 = input.nextDouble();
+
+        input.nextLine();
+
+        System.out.print("\nEnter Solar Farm Name: ");
+        String name2 = input.nextLine();
+
+        System.out.print("Plant ID: ");
+        int id2 = input.nextInt();
+
+        System.out.print("Capacity(kW): ");
+        double cap2 = input.nextDouble();
+
+        System.out.print("Efficiency: ");
+        double eff2 = input.nextDouble();
+
+        System.out.print("Number of Panels: ");
+        int panels = input.nextInt();
+
+        RenewablePlant plant1 =
+                new RooftopSolar(name1, id1, cap1, eff1);
+
+        RenewablePlant plant2 =
+                new SolarFarm(name2, id2, cap2, eff2, panels);
+
+        RenewablePlant[] plants = {plant1, plant2};
+
+        System.out.println("\n========== PLANT INFORMATION ==========");
+
+        for (RenewablePlant plant : plants) {
+
+            plant.generatePower();
+            plant.display();
+            plant.calculateOutput();
+
+            System.out.println();
+        }
+
+        input.close();
+    }
+}
