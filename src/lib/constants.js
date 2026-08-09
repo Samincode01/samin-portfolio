@@ -17,8 +17,9 @@ export const SITE = {
 
 export const SCROLL = {
   navbarOffset: 40,
-  spyRootMargin: "-35% 0px -55% 0px",
-  spyThreshold: [0, 0.2, 0.4, 0.6, 1],
+  // Top offset accounts for fixed navbar (~72px); bottom band stabilizes active state
+  spyRootMargin: "-88px 0px -48% 0px",
+  spyThreshold: [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1],
 };
 
 export const IMAGE_SIZES = {

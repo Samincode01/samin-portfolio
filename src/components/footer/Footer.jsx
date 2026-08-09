@@ -9,7 +9,7 @@ import { siteData } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-white/10 bg-[#1a1e26]">
+    <footer className="overflow-hidden border-t border-white/[0.06] bg-[#1a1e26]/95 backdrop-blur-sm">
       <Container className="px-4 py-10 sm:px-6 sm:py-12 lg:px-10 lg:py-14">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
           <div className="min-w-0">

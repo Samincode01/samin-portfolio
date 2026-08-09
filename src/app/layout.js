@@ -1,5 +1,6 @@
 import { Poppins } from "next/font/google";
 import Footer from "@/components/footer/Footer";
+import CursorFollower from "@/components/ui/CursorFollower";
 import { siteData } from "@/data/site";
 import "./globals.css";
 
@@ -18,6 +19,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <CursorFollower />
         <div className="flex-1">{children}</div>
         <Footer />
       </body>

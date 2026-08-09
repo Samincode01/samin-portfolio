@@ -1,6 +1,9 @@
+"use client";
+
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Timeline from "@/components/timeline/Timeline";
+import { Reveal } from "@/components/ui/Reveal";
 import { experienceData } from "@/data/experience";
 
 export default function Experience() {
@@ -14,8 +17,12 @@ export default function Experience() {
 
   return (
     <Section id="experience" aria-labelledby="experience-heading">
-      <SectionHeading id="experience-heading" prefix="My" accent="Experience" />
-      <Timeline items={timelineItems} variant="card" />
+      <Reveal>
+        <SectionHeading id="experience-heading" prefix="My" accent="Experience" />
+      </Reveal>
+      <Reveal delay={0.06}>
+        <Timeline items={timelineItems} variant="card" />
+      </Reveal>
     </Section>
   );
 }

@@ -1,5 +1,6 @@
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import NavLinks from "@/components/navbar/NavLinks";
+import HireMeButton from "@/components/navbar/HireMeButton";
 import { cn } from "@/lib/cn";
 
 export default function MobileMenu({
@@ -28,7 +29,7 @@ export default function MobileMenu({
 
       <aside
         className={cn(
-          "absolute right-0 top-0 flex h-full w-[min(82vw,300px)] flex-col overflow-y-auto bg-[#1f242d] px-6 pb-10 pt-24 shadow-2xl transition-transform duration-300",
+          "absolute right-0 top-0 flex h-full w-[min(82vw,300px)] flex-col overflow-y-auto border-l border-white/[0.08] bg-[#1f242d]/90 px-6 pb-10 pt-24 shadow-2xl backdrop-blur-xl transition-transform duration-300",
           open ? "translate-x-0" : "translate-x-full",
         )}
         aria-hidden={!open}
@@ -37,9 +38,21 @@ export default function MobileMenu({
           links={links}
           activeId={activeId}
           onNavigate={onNavigate}
-          className="flex flex-col gap-5"
+          indicatorId="mobile"
+          className="flex flex-col gap-2"
+          linkClassName="justify-start px-4 py-2.5"
           ariaLabel="Mobile"
         />
+
+        <div className="mt-8">
+          <HireMeButton
+            className="w-full [&_a]:w-full [&_a]:justify-center"
+            onClick={() => {
+              onNavigate?.("contact");
+              onClose();
+            }}
+          />
+        </div>
       </aside>
     </div>
   );

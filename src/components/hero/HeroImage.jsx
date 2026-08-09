@@ -10,10 +10,10 @@ export default function HeroImage() {
     <div className="relative mx-auto w-full max-w-full sm:max-w-[360px] lg:max-w-[400px]">
       <div
         aria-hidden="true"
-        className="absolute inset-[-10%] rounded-[42%] bg-[#00eeff]/20 blur-3xl"
+        className="absolute inset-[-10%] rounded-[42%] bg-[#00eeff]/14 blur-3xl"
       />
 
-      <div className="relative aspect-[5/6] w-full drop-shadow-[0_0_36px_rgba(0,238,255,0.55)]">
+      <div className="relative aspect-[5/6] w-full drop-shadow-[0_0_28px_rgba(0,238,255,0.35)]">
         <div
           className="absolute inset-0 bg-[#00eeff]"
           style={{ clipPath: HEX_CLIP }}

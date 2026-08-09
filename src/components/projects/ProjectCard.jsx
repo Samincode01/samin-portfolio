@@ -1,9 +1,13 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { HiOutlineEye } from "react-icons/hi2";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import TechBadge from "@/components/ui/TechBadge";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { IMAGE_SIZES } from "@/lib/constants";
+import { cn } from "@/lib/cn";
 
 export default function ProjectCard({
   id,
@@ -15,22 +19,34 @@ export default function ProjectCard({
   liveUrl,
   githubClientUrl,
 }) {
+  const reduce = useReducedMotion();
+
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-transparent bg-[#323946] transition-all duration-300 hover:-translate-y-1 hover:border-[#00eeff]/40 hover:shadow-[0_0_28px_rgba(0,238,255,0.14)]">
+    <motion.article
+      className={cn(
+        "group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl",
+        "glass-panel glass-panel-hover",
+      )}
+      whileHover={
+        reduce
+          ? undefined
+          : { y: -6, transition: { type: "spring", stiffness: 360, damping: 24 } }
+      }
+    >
       <div className="relative aspect-[3/2] overflow-hidden">
         <OptimizedImage
           src={image}
           alt={name}
           fill
           sizes={IMAGE_SIZES.projectCard}
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
         />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#00eeff]/95 via-[#00eeff]/80 to-[#00eeff]/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#00eeff]/90 via-[#00eeff]/75 to-[#00eeff]/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           <p className="text-center text-lg font-bold text-white sm:text-xl">
             {category}
           </p>
-          <span className="mt-3 flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#00eeff] text-white shadow-sm ring-2 ring-white/30">
+          <span className="mt-3 flex h-10 w-10 items-center justify-center rounded-lg border border-white/30 bg-[#00eeff]/30 text-white backdrop-blur-sm">
             <FaExternalLinkAlt size={13} aria-hidden="true" />
           </span>
         </div>
@@ -85,6 +101,6 @@ export default function ProjectCard({
           </ButtonLink>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

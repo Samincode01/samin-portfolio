@@ -1,8 +1,12 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { HiOutlineEye, HiOutlineClock } from "react-icons/hi2";
 import { FiCalendar } from "react-icons/fi";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import TechBadge from "@/components/ui/TechBadge";
 import ButtonLink from "@/components/ui/ButtonLink";
+import { cn } from "@/lib/cn";
 
 export default function BlogCard({
   slug,
@@ -13,18 +17,30 @@ export default function BlogCard({
   publishDate,
   readingTime,
 }) {
+  const reduce = useReducedMotion();
+
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-transparent bg-[#323946] transition-all duration-300 hover:-translate-y-1 hover:border-[#00eeff]/40 hover:shadow-[0_0_28px_rgba(0,238,255,0.14)]">
+    <motion.article
+      className={cn(
+        "group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl",
+        "glass-panel glass-panel-hover",
+      )}
+      whileHover={
+        reduce
+          ? undefined
+          : { y: -6, transition: { type: "spring", stiffness: 360, damping: 24 } }
+      }
+    >
       <div className="relative aspect-[16/10] overflow-hidden">
         <OptimizedImage
           src={image}
           alt={title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
         />
         <div className="absolute left-4 top-4">
-          <TechBadge className="bg-[#1f242d]/80 backdrop-blur-sm">
+          <TechBadge className="border-white/15 bg-[#1f242d]/70 backdrop-blur-md">
             {category}
           </TechBadge>
         </div>
@@ -62,6 +78,6 @@ export default function BlogCard({
           </ButtonLink>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

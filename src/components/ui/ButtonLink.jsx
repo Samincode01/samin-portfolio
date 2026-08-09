@@ -3,17 +3,17 @@ import { cn } from "@/lib/cn";
 
 const variants = {
   primary:
-    "border-none bg-[#00eeff] text-[#1f242d] hover:bg-[#00d4e6] hover:shadow-[0_0_24px_rgba(0,238,255,0.55)]",
+    "border-none bg-[#00eeff] text-[#1f242d] shadow-[0_0_18px_rgba(0,238,255,0.22)] hover:bg-[#00d4e6] hover:shadow-[0_0_22px_rgba(0,238,255,0.38)] active:scale-[0.98]",
   primaryOnCyan:
-    "border-none bg-[#00eeff] text-white hover:bg-[#00d4e6] hover:shadow-[0_0_24px_rgba(0,238,255,0.55)]",
+    "border-none bg-[#00eeff] text-white shadow-[0_0_18px_rgba(0,238,255,0.22)] hover:bg-[#00d4e6] hover:shadow-[0_0_22px_rgba(0,238,255,0.38)] active:scale-[0.98]",
   outline:
-    "border-2 border-[#00eeff] bg-transparent text-[#00eeff] hover:bg-[#00eeff] hover:text-[#1f242d]",
+    "border border-[#00eeff]/80 bg-transparent text-[#00eeff] hover:border-[#00eeff] hover:bg-[#00eeff]/10 hover:shadow-[0_0_18px_rgba(0,238,255,0.18)] active:scale-[0.98]",
   ghost:
-    "border-2 border-white/70 bg-transparent text-white hover:border-[#00eeff] hover:bg-[#00eeff] hover:text-[#1f242d]",
+    "border border-white/25 bg-white/[0.03] text-white backdrop-blur-sm hover:border-[#00eeff]/55 hover:bg-[#00eeff]/10 hover:text-[#00eeff] active:scale-[0.98]",
   whiteSolid:
-    "border-none bg-white text-[#1f242d] hover:bg-[#00eeff] hover:text-[#1f242d]",
+    "border-none bg-white text-[#1f242d] hover:bg-[#00eeff] hover:text-[#1f242d] hover:shadow-[0_0_18px_rgba(0,238,255,0.28)] active:scale-[0.98]",
   whiteOutline:
-    "border-2 border-white bg-transparent text-white hover:border-[#00eeff] hover:bg-[#00eeff] hover:text-[#1f242d]",
+    "border border-white/70 bg-transparent text-white hover:border-[#00eeff] hover:bg-[#00eeff]/10 hover:text-[#00eeff] active:scale-[0.98]",
 };
 
 const sizes = {

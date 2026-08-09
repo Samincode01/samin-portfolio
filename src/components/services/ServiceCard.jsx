@@ -1,3 +1,6 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { HiOutlineGlobeAlt, HiOutlineCodeBracket, HiOutlinePaintBrush } from "react-icons/hi2";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
@@ -17,28 +20,44 @@ export default function ServiceCard({
   buttonText = "Read More",
 }) {
   const Icon = iconMap[icon];
+  const reduce = useReducedMotion();
 
   return (
-    <article
+    <motion.article
       className={cn(
-        "group flex h-full flex-col items-center rounded-2xl bg-[#323946] px-6 py-10 text-center transition-all duration-300 sm:px-8 sm:py-12",
-        "hover:-translate-y-2 hover:border-[#00eeff] hover:shadow-[0_0_28px_rgba(0,238,255,0.22)]",
-        featured
-          ? "border-2 border-[#00eeff] shadow-[0_0_24px_rgba(0,238,255,0.18)]"
-          : "border-2 border-transparent",
+        "group flex h-full flex-col items-center rounded-2xl px-6 py-10 text-center sm:px-8 sm:py-12",
+        "glass-panel glass-panel-hover",
+        featured && "border-[#00eeff]/45 shadow-[0_0_28px_rgba(0,238,255,0.12)]",
       )}
+      whileHover={
+        reduce
+          ? undefined
+          : { y: -8, transition: { type: "spring", stiffness: 340, damping: 22 } }
+      }
     >
-      <Icon
-        size={50}
-        className="text-[#00eeff] transition-transform duration-300 group-hover:scale-110"
-        aria-hidden="true"
-      />
+      <motion.div
+        whileHover={
+          reduce
+            ? undefined
+            : {
+                scale: 1.1,
+                rotate: -4,
+                transition: { type: "spring", stiffness: 360, damping: 16 },
+              }
+        }
+      >
+        <Icon
+          size={50}
+          className="text-[#00eeff]"
+          aria-hidden="true"
+        />
+      </motion.div>
 
       <h3 className="mt-5 text-xl font-bold text-[#00eeff] sm:mt-6 sm:text-2xl">
         {title}
       </h3>
 
-      <p className="mt-3 flex-1 text-sm leading-7 text-white sm:mt-4 sm:text-[15px] sm:leading-8">
+      <p className="mt-3 flex-1 text-sm leading-7 text-[#e8eaed] sm:mt-4 sm:text-[15px] sm:leading-8">
         {description}
       </p>
 
@@ -50,6 +69,6 @@ export default function ServiceCard({
       >
         {buttonText}
       </ButtonLink>
-    </article>
+    </motion.article>
   );
 }

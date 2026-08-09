@@ -19,7 +19,9 @@ export default function SocialIconLink({
       rel="noopener noreferrer"
       aria-label={label}
       className={cn(
-        "flex items-center justify-center rounded-full border-2 border-[#00eeff] text-[#00eeff] transition-all duration-300 hover:bg-[#00eeff] hover:text-[#1f242d] hover:shadow-[0_0_16px_rgba(0,238,255,0.55)]",
+        "flex items-center justify-center rounded-full border border-[#00eeff]/70 bg-white/[0.03] text-[#00eeff] backdrop-blur-sm transition-all duration-300",
+        "hover:-translate-y-0.5 hover:border-[#00eeff] hover:bg-[#00eeff] hover:text-[#1f242d] hover:shadow-[0_0_14px_rgba(0,238,255,0.35)]",
+        "active:scale-95",
         className,
       )}
     >

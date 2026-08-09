@@ -28,17 +28,58 @@ export function useScrollSpy(ids) {
 
     if (!sections.length) return undefined;
 
+    const ratios = new Map();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        entries.forEach((entry) => {
+          ratios.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0,
+          );
+        });
 
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+        let nextId = null;
+        let bestRatio = 0;
+
+        for (const id of idList) {
+          const ratio = ratios.get(id) ?? 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            nextId = id;
+          }
+        }
+
+        // Prefer the top-most intersecting section when ratios are close
+        // to reduce flicker near section boundaries.
+        if (bestRatio > 0 && nextId) {
+          const close = idList.filter((id) => {
+            const ratio = ratios.get(id) ?? 0;
+            return ratio > 0 && Math.abs(ratio - bestRatio) < 0.08;
+          });
+
+          if (close.length > 1) {
+            let topMost = close[0];
+            let topY = Number.POSITIVE_INFINITY;
+
+            close.forEach((id) => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              const y = el.getBoundingClientRect().top;
+              if (y < topY) {
+                topY = y;
+                topMost = id;
+              }
+            });
+
+            nextId = topMost;
+          }
+
+          setActiveId((current) => (current === nextId ? current : nextId));
         }
       },
       {
+        // Offset for fixed navbar (~72px) + mid-viewport band for stability
         rootMargin: SCROLL.spyRootMargin,
         threshold: SCROLL.spyThreshold,
       },
