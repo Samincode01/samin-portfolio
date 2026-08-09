@@ -2,7 +2,7 @@ export const educationData = [
   {
     id: "bsc",
     degree: "Bachelor of Science in CSE",
-    institute: "Pabna University of Science & Technology",
+    institute: "Daffodil International University",
     session: "2025 - Present",
     cgpa: "CGPA 3.83 / 4.00",
     description:
