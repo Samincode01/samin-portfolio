@@ -3,13 +3,11 @@
 import { motion } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/motion";
 import {
-  HiOutlineCheckBadge,
   HiOutlineCodeBracket,
-  HiOutlineCpuChip,
-  HiOutlineDevicePhoneMobile,
   HiOutlineHandThumbUp,
   HiOutlineRocketLaunch,
   HiOutlineSparkles,
+  HiOutlineSquare3Stack3D,
 } from "react-icons/hi2";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -20,12 +18,9 @@ import { cn } from "@/lib/cn";
 
 const iconMap = {
   code: HiOutlineCodeBracket,
-  responsive: HiOutlineDevicePhoneMobile,
+  layers: HiOutlineSquare3Stack3D,
   speed: HiOutlineRocketLaunch,
-  cpu: HiOutlineCpuChip,
-  precision: HiOutlineSparkles,
   handshake: HiOutlineHandThumbUp,
-  badge: HiOutlineCheckBadge,
 };
 
 function ValueCard({ item }) {
@@ -35,7 +30,7 @@ function ValueCard({ item }) {
   return (
     <motion.article
       className={cn(
-        "group relative overflow-hidden rounded-2xl p-5 sm:p-6",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl p-6",
         "glass-panel glass-panel-hover",
       )}
       whileHover={
@@ -49,9 +44,9 @@ function ValueCard({ item }) {
         className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#00eeff]/[0.06] blur-2xl transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      <div className="relative flex items-start gap-4">
+      <div className="relative mb-3 flex items-center gap-3.5">
         <motion.span
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00eeff]/30 bg-[#00eeff]/10 text-[#00eeff]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00eeff]/30 bg-[#00eeff]/10 text-[#00eeff]"
           whileHover={
             reduce
               ? undefined
@@ -65,15 +60,14 @@ function ValueCard({ item }) {
           <Icon size={20} aria-hidden="true" />
         </motion.span>
 
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-white sm:text-lg">
-            {item.title}
-          </h3>
-          <p className="mt-2 text-sm leading-6 text-[#9ca3af] sm:leading-7">
-            {item.description}
-          </p>
-        </div>
+        <h3 className="min-w-0 text-base font-bold text-white sm:text-lg">
+          {item.title}
+        </h3>
       </div>
+
+      <p className="relative text-sm leading-relaxed text-[#9ca3af]">
+        {item.description}
+      </p>
     </motion.article>
   );
 }
@@ -96,7 +90,7 @@ export default function WhyWorkWithMe() {
         />
       </Reveal>
 
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
         <Reveal className="min-w-0">
           <p className="text-2xl font-bold leading-snug text-white sm:text-3xl lg:text-4xl lg:leading-tight">
             Built to impress.{" "}
@@ -133,9 +127,9 @@ export default function WhyWorkWithMe() {
           </RevealStagger>
         </Reveal>
 
-        <RevealStagger className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
+        <RevealStagger className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {whyWorkWithMeData.points.map((item) => (
-            <RevealItem key={item.id} className="md:even:mt-4 lg:even:mt-6">
+            <RevealItem key={item.id} className="h-full">
               <ValueCard item={item} />
             </RevealItem>
           ))}

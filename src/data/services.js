@@ -1,29 +1,26 @@
 export const servicesData = [
   {
-    id: "web-design",
-    title: "Web Design",
+    id: "frontend-ui-engineering",
+    title: "Frontend & UI Engineering",
     description:
-      "I design clean, modern, and user-focused website layouts that balance visual appeal with usability across every screen size.",
-    icon: "globe",
-    featured: false,
+      "I craft fast, responsive, and intuitive interfaces using React, Next.js, and Tailwind CSS with a strong focus on clean UX and accessibility.",
+    icon: "monitor",
     href: "/#projects",
   },
   {
-    id: "web-development",
-    title: "Web Development",
+    id: "full-stack-development",
+    title: "Full-Stack Development",
     description:
-      "I build fast, responsive, and maintainable web applications using modern frontend technologies with pixel-perfect UI implementation.",
+      "I build scalable, end-to-end web applications with secure authentication, REST APIs, and modern databases engineered for real-world workflows.",
     icon: "code",
-    featured: true,
     href: "/#projects",
   },
   {
-    id: "graphic-design",
-    title: "Graphic Design",
+    id: "ai-feature-integration",
+    title: "AI Feature Integration",
     description:
-      "I create visual assets and brand-aligned graphics that support digital products, marketing pages, and creative presentation needs.",
-    icon: "paint",
-    featured: false,
+      "I integrate LLM APIs, intelligent insights, and automated workflows into web platforms to deliver practical, AI-powered user experiences.",
+    icon: "sparkles",
     href: "/#projects",
   },
 ];

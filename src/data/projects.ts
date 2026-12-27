@@ -1,3 +1,5 @@
+export type ProjectFilterCategory = "Full-Stack" | "SaaS" | "E-Commerce";
+
 export type Project = {
   id: string;
   name: string;
@@ -8,6 +10,8 @@ export type Project = {
   image: string;
   banner: string;
   category: string;
+  filterCategories: ProjectFilterCategory[];
+  featured?: boolean;
   technologies: string[];
   liveUrl: string;
   githubClientUrl: string;
@@ -15,6 +19,47 @@ export type Project = {
 };
 
 export const projectsData: Project[] = [
+    {
+    id: "edunexus",
+    name: "EduNexus - School Management System",
+    description:
+      "A comprehensive school management platform featuring role-based dashboards, academic management, attendance tracking, and AI-powered teacher insights.",
+    detailedDescription:
+      "EduNexus is a comprehensive school management platform designed to simplify academic administration and improve communication between administrators, teachers, and students. Built with Next.js, TypeScript, Node.js, Express.js, Prisma, and BetterAuth, the platform provides role-based dashboards and tools for managing attendance, assignments, examinations, results, and notices. It also includes AI-powered teacher-side insights that analyze attendance, results, and assignment data through visualizations and summaries.\n\nI contributed to secure authentication and role-based access control, the student dashboard, navigation components, notices, assignments, attendance data fixes, examinations, and results. I also worked on AI-powered teacher insights and data visualizations. The platform was collaboratively developed by our team, Byte Code Breakers, and our team achieved 2nd place in the Programming Hero Endgame Final Project Presentation.",
+    challenges: [
+      "Implementing secure authentication and role-based access for administrators, teachers, and students.",
+      "Working with interconnected academic data involving attendance, assignments, examinations, and results.",
+      "Developing useful AI-powered insights from academic data and presenting them through clear visualizations.",
+      "Collaborating across frontend and backend development tasks within a team workflow.",
+    ],
+    futureImprovements: [
+      "Expand AI-powered academic analytics and student performance insights.",
+      "Introduce real-time notifications for assignments, attendance, and examination updates.",
+      "Improve reporting capabilities with downloadable academic reports.",
+      "Add more tools for communication between teachers, students, and administrators.",
+    ],
+    image: "/images/project_images/edunexus.png",
+    banner: "/images/project_images/edunexus.png",
+    category: "Full Stack Web Application",
+    filterCategories: ["Full-Stack", "SaaS"],
+    featured: true,
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "Prisma",
+      "BetterAuth",
+      "AI Integration",
+    ],
+    liveUrl: "https://school-management-system-psi-ten.vercel.app",
+    githubClientUrl:
+      "https://github.com/JubairAhammedJubu/school-management-system",
+    githubServerUrl:
+      "https://github.com/JubairAhammedJubu/EduNexus-Server",
+  },
+
   {
     id: "fitverse",
     name: "FitVerse - Fitness Management SaaS",
@@ -25,16 +70,18 @@ export const projectsData: Project[] = [
     challenges: [
       "Implementing secure role-based authentication and route protection using Firebase Authentication and JWT.",
       "Designing scalable dashboards with different permissions for members, trainers, and administrators.",
-      "Managing complex data relationships between trainers, bookings, memberships, forums, and users."
+      "Managing complex data relationships between trainers, bookings, memberships, forums, and users.",
     ],
     futureImprovements: [
       "Integrate online payment gateways such as Stripe for memberships.",
       "Add real-time notifications for bookings and trainer approvals.",
-      "Implement workout tracking and personalized fitness analytics."
+      "Implement workout tracking and personalized fitness analytics.",
     ],
     image: "/images/projects/project-2.png",
     banner: "/images/projects/project-2.png",
     category: "Full Stack Web Application",
+    filterCategories: ["Full-Stack", "SaaS"],
+    featured: true,
     technologies: [
       "React.js",
       "Next.js",
@@ -43,11 +90,11 @@ export const projectsData: Project[] = [
       "Express.js",
       "MongoDB",
       "Firebase",
-      "JWT"
+      "JWT",
     ],
     liveUrl: "https://fitverse-client.vercel.app/",
     githubClientUrl: "https://github.com/Samincode01/fitverse-client",
-    githubServerUrl: "https://github.com/Samincode01/fitverse-server"
+    githubServerUrl: "https://github.com/Samincode01/fitverse-server",
   },
 
   {
@@ -60,16 +107,18 @@ export const projectsData: Project[] = [
     challenges: [
       "Implementing secure JWT authentication for protected routes.",
       "Building a responsive booking workflow across multiple devices.",
-      "Managing vehicle availability and booking state efficiently."
+      "Managing vehicle availability and booking state efficiently.",
     ],
     futureImprovements: [
       "Integrate online payments for reservations.",
       "Add vehicle reviews and ratings.",
-      "Implement email confirmations and booking notifications."
+      "Implement email confirmations and booking notifications.",
     ],
-    image: "/images/projects/project-3.png",
-    banner: "/images/projects/project-3.png",
+    image: "/images/projects/project-1.png",
+    banner: "/images/projects/project-1.png",
     category: "Full Stack Web Application",
+    filterCategories: ["Full-Stack"],
+    featured: true,
     technologies: [
       "React.js",
       "Next.js",
@@ -78,11 +127,11 @@ export const projectsData: Project[] = [
       "Express.js",
       "MongoDB",
       "Firebase",
-      "JWT"
+      "JWT",
     ],
     liveUrl: "https://drivefleet-client-eight-sooty.vercel.app/",
     githubClientUrl: "https://github.com/Samincode01/drivefleet-client",
-    githubServerUrl: "https://github.com/Samincode01/drivefleet-server"
+    githubServerUrl: "https://github.com/Samincode01/drivefleet-server",
   },
 
   {
@@ -95,16 +144,18 @@ export const projectsData: Project[] = [
     challenges: [
       "Creating a scalable product management system with CRUD operations.",
       "Developing a responsive shopping experience across desktop and mobile devices.",
-      "Implementing secure authentication and protected admin functionality."
+      "Implementing secure authentication and protected admin functionality.",
     ],
     futureImprovements: [
       "Add Stripe payment gateway integration.",
       "Implement wishlist and product comparison features.",
-      "Introduce order tracking and personalized product recommendations."
+      "Introduce order tracking and personalized product recommendations.",
     ],
-    image: "/images/projects/project-1.png",
-    banner: "/images/projects/project-1.png",
+    image: "/images/project_images/project-3.png",
+    banner: "/images/projects/project-3.png",
     category: "Full Stack E-Commerce",
+    filterCategories: ["Full-Stack", "E-Commerce"],
+    featured: false,
     technologies: [
       "React.js",
       "Next.js",
@@ -113,13 +164,19 @@ export const projectsData: Project[] = [
       "Express.js",
       "MongoDB",
       "Firebase",
-      "JWT"
+      "JWT",
     ],
     liveUrl: "https://techbazaar-rosy.vercel.app",
     githubClientUrl: "https://github.com/Samincode01/techbazaar-client",
-    githubServerUrl: "https://github.com/Samincode01/techbazaar-server"
-  }
+    githubServerUrl: "https://github.com/Samincode01/techbazaar-server",
+  },
 ];
+
+
+export function getFeaturedProjects(): Project[] {
+  return projectsData.filter((project) => project.featured).slice(0, 3);
+}
+
 export function getProjectById(id: string): Project | undefined {
   return projectsData.find((project) => project.id === id);
 }

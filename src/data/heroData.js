@@ -1,6 +1,7 @@
 import { socialsData } from "@/data/socials";
 
 export const heroData = {
+  greeting: "Hello, I'm",
   name: "TARIF HASAN SAMIN",
   designationPrefix: "And I'm a",
   designation: "Full-Stack Developer",

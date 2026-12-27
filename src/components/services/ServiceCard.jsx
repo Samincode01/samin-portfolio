@@ -2,25 +2,28 @@
 
 import { motion } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/motion";
-import { HiOutlineGlobeAlt, HiOutlineCodeBracket, HiOutlinePaintBrush } from "react-icons/hi2";
+import {
+  HiOutlineComputerDesktop,
+  HiOutlineCodeBracket,
+  HiOutlineSparkles,
+} from "react-icons/hi2";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
 
 const iconMap = {
-  globe: HiOutlineGlobeAlt,
+  monitor: HiOutlineComputerDesktop,
   code: HiOutlineCodeBracket,
-  paint: HiOutlinePaintBrush,
+  sparkles: HiOutlineSparkles,
 };
 
 export default function ServiceCard({
   title,
   description,
   icon,
-  featured = false,
-  href = "#",
+  href = "/#projects",
   buttonText = "Read More",
 }) {
-  const Icon = iconMap[icon];
+  const Icon = iconMap[icon] ?? HiOutlineCodeBracket;
   const reduce = useSafeReducedMotion();
 
   return (
@@ -28,7 +31,6 @@ export default function ServiceCard({
       className={cn(
         "group flex h-full flex-col items-center rounded-2xl px-6 py-10 text-center sm:px-8 sm:py-12",
         "glass-panel glass-panel-hover",
-        featured && "border-[#00eeff]/45 shadow-[0_0_28px_rgba(0,238,255,0.12)]",
       )}
       whileHover={
         reduce
@@ -47,29 +49,27 @@ export default function ServiceCard({
               }
         }
       >
-        <Icon
-          size={50}
-          className="text-[#00eeff]"
-          aria-hidden="true"
-        />
+        <Icon size={50} className="text-[#00eeff]" aria-hidden="true" />
       </motion.div>
 
       <h3 className="mt-5 text-xl font-bold text-[#00eeff] sm:mt-6 sm:text-2xl">
         {title}
       </h3>
 
-      <p className="mt-3 flex-1 text-sm leading-7 text-[#e8eaed] sm:mt-4 sm:text-[15px] sm:leading-8">
+      <p className="mt-3 text-sm leading-7 text-[#e8eaed] sm:mt-4 sm:text-[15px] sm:leading-8">
         {description}
       </p>
 
-      <ButtonLink
-        href={href}
-        variant={featured ? "primaryOnCyan" : "whiteSolid"}
-        size="lg"
-        className="mt-8 w-full max-w-[180px]"
-      >
-        {buttonText}
-      </ButtonLink>
+      <div className="mt-auto flex w-full justify-center pt-8">
+        <ButtonLink
+          href={href}
+          variant="outline"
+          size="lg"
+          className="w-full max-w-[180px] border-[#00eeff]/70 text-[#00eeff] hover:border-[#00eeff] hover:bg-[#00eeff] hover:text-[#1f242d] hover:shadow-[0_0_20px_rgba(0,238,255,0.28)]"
+        >
+          {buttonText}
+        </ButtonLink>
+      </div>
     </motion.article>
   );
 }

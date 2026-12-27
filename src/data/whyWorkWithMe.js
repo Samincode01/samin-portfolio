@@ -3,52 +3,38 @@ export const whyWorkWithMeData = {
     "I build digital products that look premium, perform smoothly, and stay maintainable — so your idea ships with confidence.",
   points: [
     {
-      id: "clean-code",
-      title: "Clean & Maintainable Code",
+      id: "clean-architecture",
+      title: "Clean, Scalable Architecture",
       description:
-        "Readable architecture and consistent patterns that make future updates faster and safer.",
+        "Maintainable codebases, modular APIs, and consistent patterns built to scale cleanly as features grow.",
       icon: "code",
     },
     {
-      id: "responsive",
-      title: "Responsive by Design",
+      id: "end-to-end-ownership",
+      title: "End-to-End Ownership",
       description:
-        "Interfaces refined for every breakpoint so your brand feels intentional on any screen.",
-      icon: "responsive",
+        "From responsive interfaces and state management to database modeling, secure auth, and production deployment.",
+      icon: "layers",
     },
     {
-      id: "performance",
-      title: "Performance-Focused",
+      id: "performance-first",
+      title: "Performance-First Builds",
       description:
-        "Lean, efficient builds that prioritize speed, smoothness, and a frictionless user experience.",
+        "Lean, efficient applications prioritizing fast load times, optimized queries, and a smooth user experience.",
       icon: "speed",
     },
     {
-      id: "modern",
-      title: "Modern Technology",
+      id: "reliable-delivery",
+      title: "Clear, Reliable Delivery",
       description:
-        "Current frameworks and best practices chosen for longevity, flexibility, and product quality.",
-      icon: "cpu",
-    },
-    {
-      id: "detail",
-      title: "Attention to Detail",
-      description:
-        "Spacing, hierarchy, motion, and micro-interactions treated as part of the product — not extras.",
-      icon: "precision",
-    },
-    {
-      id: "client",
-      title: "Client-Focused Delivery",
-      description:
-        "Clear communication and collaborative process focused on outcomes that move your business forward.",
+        "Transparent communication, structured Git workflows, and on-time shipping focused on real product outcomes.",
       icon: "handshake",
     },
   ],
   stats: [
-    { id: "focus", value: "100%", label: "Client Focus" },
-    { id: "quality", value: "Pixel", label: "Level Care" },
-    { id: "stack", value: "Modern", label: "Tech Stack" },
-    { id: "delivery", value: "On-Time", label: "Mindset" },
+    { id: "full-stack", value: "Full-Stack", label: "Frontend to Database" },
+    { id: "ai-ready", value: "AI-Ready", label: "LLM & API Integration" },
+    { id: "responsive", value: "Responsive", label: "Mobile-First UI" },
+    { id: "production", value: "Production", label: "Deployed & Tested" },
   ],
 };

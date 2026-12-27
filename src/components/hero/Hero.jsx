@@ -52,6 +52,13 @@ export default function Hero() {
             },
           }}
         >
+          <motion.p
+            variants={variants}
+            className="mb-2 text-sm font-semibold tracking-wide text-[#00eeff] sm:mb-2.5 sm:text-base md:text-lg"
+          >
+            {heroData.greeting}
+          </motion.p>
+
           <motion.h1
             id="hero-name"
             variants={variants}
