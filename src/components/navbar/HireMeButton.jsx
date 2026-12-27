@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { heroData } from "@/data/heroData";
 import { cn } from "@/lib/cn";
 
 export default function HireMeButton({ className = "", onClick }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <motion.div

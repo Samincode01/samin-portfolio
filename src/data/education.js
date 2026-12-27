@@ -10,7 +10,7 @@ export const educationData = [
   },
   {
     id: "hsc",
-    degree: "Secondary School Certificate (SSC)",
+    degree: "Higher Secondary Certificate (HSC)",
     institute: "Holy Land College, Dinajpur",
     session: "2022 - 2023",
     cgpa: "GPA 5.00 / 5.00",

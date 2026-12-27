@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import {
   HiOutlineCheckBadge,
   HiOutlineCodeBracket,
@@ -29,7 +30,7 @@ const iconMap = {
 
 function ValueCard({ item }) {
   const Icon = iconMap[item.icon] ?? HiOutlineSparkles;
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <motion.article
@@ -78,7 +79,7 @@ function ValueCard({ item }) {
 }
 
 export default function WhyWorkWithMe() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <Section id="why-work-with-me" aria-labelledby="why-work-heading">

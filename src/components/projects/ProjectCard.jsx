@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { HiOutlineEye } from "react-icons/hi2";
 import OptimizedImage from "@/components/ui/OptimizedImage";
@@ -19,7 +20,7 @@ export default function ProjectCard({
   liveUrl,
   githubClientUrl,
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <motion.article

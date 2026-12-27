@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import { HiOutlineGlobeAlt, HiOutlineCodeBracket, HiOutlinePaintBrush } from "react-icons/hi2";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
@@ -20,7 +21,7 @@ export default function ServiceCard({
   buttonText = "Read More",
 }) {
   const Icon = iconMap[icon];
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <motion.article

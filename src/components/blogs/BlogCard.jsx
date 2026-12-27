@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import { HiOutlineEye, HiOutlineClock } from "react-icons/hi2";
 import { FiCalendar } from "react-icons/fi";
 import OptimizedImage from "@/components/ui/OptimizedImage";
@@ -17,7 +18,7 @@ export default function BlogCard({
   publishDate,
   readingTime,
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <motion.article

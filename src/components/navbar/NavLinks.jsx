@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { LayoutGroup, motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 export default function NavLinks({
@@ -15,7 +16,7 @@ export default function NavLinks({
   indicatorId = "nav",
 }) {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <LayoutGroup id={`nav-group-${indicatorId}`}>

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import TechBadge from "@/components/ui/TechBadge";
 import BulletList from "@/components/ui/BulletList";
 import { cn } from "@/lib/cn";
@@ -15,7 +16,7 @@ export default function TimelineItem({
   variant = "default",
   isLast = false,
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const isCard = variant === "card";
 
   const content = (

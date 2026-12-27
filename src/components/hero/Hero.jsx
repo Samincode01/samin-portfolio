@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import SocialIconList from "@/components/ui/SocialIconList";
 import ButtonLink from "@/components/ui/ButtonLink";
@@ -12,7 +13,7 @@ import { IMAGE_SIZES } from "@/lib/constants";
 import { fadeUp, fadeUpReduced } from "@/lib/motion";
 
 export default function Hero() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const variants = reduce ? fadeUpReduced : fadeUp;
 
   return (

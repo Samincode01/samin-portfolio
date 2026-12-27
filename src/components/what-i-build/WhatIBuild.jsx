@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import {
   HiOutlineBolt,
   HiOutlineCloud,
@@ -28,7 +29,7 @@ const iconMap = {
 
 function BuildCard({ item }) {
   const Icon = iconMap[item.icon] ?? HiOutlineSparkles;
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <motion.article

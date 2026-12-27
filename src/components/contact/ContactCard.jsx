@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import { contactIconMap } from "@/lib/contactIcons";
 import { cn } from "@/lib/cn";
 
@@ -12,7 +13,7 @@ export default function ContactCard({
   external = false,
 }) {
   const Icon = contactIconMap[icon];
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <motion.a

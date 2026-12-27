@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/motion";
 import { aboutTabs } from "@/data/aboutData";
 
 export default function AboutTabs() {
   const [activeId, setActiveId] = useState(aboutTabs[1].id);
   const activeTab = aboutTabs.find((tab) => tab.id === activeId) ?? aboutTabs[1];
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
 
   return (
     <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 backdrop-blur-sm sm:p-5 md:p-6">
