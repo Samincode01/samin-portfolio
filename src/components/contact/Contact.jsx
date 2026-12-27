@@ -50,6 +50,8 @@ export default function Contact() {
                   href={method.href}
                   icon={method.icon}
                   external={method.external}
+                  action={method.action}
+                  whatsappParts={method.whatsappParts}
                 />
               </RevealItem>
             ))}

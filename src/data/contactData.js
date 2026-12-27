@@ -1,5 +1,7 @@
 import { socialsData } from "@/data/socials";
 
+const linkedinSocial = socialsData.find((social) => social.id === "linkedin");
+
 export const contactData = {
   message:
     "Feel free to reach out for collaborations, freelance opportunities, or just to say hello. I’m always open to discussing new ideas and meaningful projects.",
@@ -8,25 +10,27 @@ export const contactData = {
       id: "email",
       label: "Email Address",
       value: "samin990bd@gmail.com",
-      href: "mailto:samin990bd@@gmail.com",
       icon: "email",
-      external: false,
+      action: "copy",
     },
     {
-      id: "phone",
-      label: "Phone Number",
-      value: "+880 1788209907",
-      href: "tel:+880880 1788209907",
-      icon: "phone",
-      external: false,
+      id: "linkedin",
+      label: "LinkedIn",
+      value: "in/tarif-hasan-samin",
+      href:
+        linkedinSocial?.href ??
+        "https://www.linkedin.com/in/tarif-hasan-samin/",
+      icon: "linkedin",
+      action: "link",
+      external: true,
     },
     {
       id: "whatsapp",
       label: "WhatsApp",
-      value: "+880 1788209907",
-      href: "https://wa.me/88001788209907",
+      value: "Chat on WhatsApp",
       icon: "whatsapp",
-      external: true,
+      action: "whatsapp",
+      whatsappParts: ["880", "1788", "209", "907"],
     },
   ],
   socials: socialsData,
