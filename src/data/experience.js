@@ -1,9 +1,9 @@
 export const experienceData = [
   {
     id: "full-stack-projects",
-    company: "Personal Projects",
-    role: "Full Stack Web Developer",
-    duration: "2024 - Present",
+    company: "EVU, Inc. ",
+    role: "Software Engineer",
+    duration: "2026 - Present",
     responsibilities: [
       "Developed full-stack web applications using React.js, Next.js, Node.js, Express.js, and MongoDB.",
       "Built role-based SaaS platforms, e-commerce websites, and booking systems with secure JWT authentication.",
@@ -14,12 +14,12 @@ export const experienceData = [
   {
     id: "frontend-development",
     company: "Personal Projects",
-    role: "Frontend Developer",
+    role: "Full Stack Developer",
     duration: "2023 - Present",
     responsibilities: [
       "Converted UI designs into responsive, reusable React and Next.js applications.",
       "Created modern interfaces with Tailwind CSS and DaisyUI while maintaining clean component architecture.",
-      "Focused on performance optimization, accessibility, and cross-browser compatibility.",
+      "Developed full-stack web applications and focused on performance optimization, accessibility, and cross-browser compatibility.",
       "Integrated third-party APIs and implemented interactive user experiences with React Hooks.",
     ],
   },

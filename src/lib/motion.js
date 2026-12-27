@@ -1,13 +1,43 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useSyncExternalStore } from "react";
 
 export const easeOut = [0.22, 1, 0.36, 1];
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(callback) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
+export function useSafeReducedMotion() {
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
+}
+
 export function useMotionConfig() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   return {
-    reduce: Boolean(reduce),
+    reduce,
     transition: reduce
       ? { duration: 0 }
       : { duration: 0.55, ease: easeOut },

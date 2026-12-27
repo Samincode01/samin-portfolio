@@ -3,9 +3,9 @@ import { socialsData } from "@/data/socials";
 export const heroData = {
   name: "TARIF HASAN SAMIN",
   designationPrefix: "And I'm a",
-  designation: "Frontend Developer",
+  designation: "Full-Stack Developer",
   introduction:
-    "I craft clean, responsive, and high-performing web interfaces with modern frontend technologies. Focused on pixel-perfect UI, smooth user experiences, and turning thoughtful designs into reliable production-ready products.",
+    "I build modern, responsive, and scalable web applications using React, Next.js, Node.js, and MongoDB. Focused on clean code, intuitive user experiences, and turning ideas into reliable, production-ready solutions.",
   image: "/images/hero.jpg",
   resumeUrl: "/resume/resume.pdf",
   hireMeHref: "/#contact",
