@@ -11,7 +11,7 @@ export const SITE = {
   name: "TARIF HASAN SAMIN",
   brand: "SAMIN",
   title: "TARIF HASAN SAMIN | Portfolio",
-  description: "Frontend Developer Portfolio",
+  description: "Full-Stack Developer Portfolio",
   copyrightYear: 2024,
 };
 

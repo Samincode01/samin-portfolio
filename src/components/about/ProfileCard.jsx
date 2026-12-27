@@ -5,8 +5,13 @@ import { IMAGE_SIZES } from "@/lib/constants";
 export default function ProfileCard() {
   return (
     <div className="relative mx-auto w-full max-w-[260px] pt-[4.5rem] sm:max-w-[280px] sm:pt-16 lg:max-w-[300px]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-4 h-36 w-36 -translate-x-1/2 rounded-full bg-cyan-400/20 blur-3xl sm:h-40 sm:w-40"
+      />
+
       <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2">
-        <div className="relative h-[130px] w-[130px] overflow-hidden rounded-full border-[4px] border-white/90 shadow-[0_8px_28px_rgba(0,0,0,0.35)] ring-2 ring-[#00eeff]/25 sm:h-[140px] sm:w-[140px] sm:border-[5px] lg:h-[150px] lg:w-[150px]">
+        <div className="relative h-[130px] w-[130px] overflow-hidden rounded-full ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.45)] sm:h-[140px] sm:w-[140px] lg:h-[150px] lg:w-[150px]">
           <OptimizedImage
             src={aboutProfile.image}
             alt={aboutProfile.name}
@@ -17,19 +22,24 @@ export default function ProfileCard() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-white/20 bg-[#00eeff] px-5 pb-9 pt-[4.75rem] text-center text-white shadow-[0_12px_36px_rgba(0,238,255,0.16)] sm:px-6 sm:pb-10 sm:pt-[5.25rem]">
-        <h3 className="text-lg font-bold uppercase tracking-[0.04em] sm:text-xl lg:text-2xl">
+      <div className="relative overflow-hidden rounded-2xl border border-cyan-400/50 bg-gradient-to-b from-[#161f2e] to-[#0f172a] px-5 pb-9 pt-[4.75rem] text-center shadow-[0_0_30px_rgba(34,211,238,0.18)] sm:px-6 sm:pb-10 sm:pt-[5.25rem]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-12 mx-auto h-32 w-48 rounded-full bg-cyan-400/15 blur-2xl"
+        />
+
+        <h3 className="relative text-lg font-bold uppercase tracking-wide text-white sm:text-xl lg:text-2xl">
           {aboutProfile.name}
         </h3>
-        <p className="mt-3 text-sm font-medium leading-6 sm:text-[15px]">
+        <p className="relative mt-2.5 text-sm font-semibold leading-6 text-cyan-400 sm:text-[15px]">
           {aboutProfile.role}
         </p>
-        <p className="mt-1 text-sm font-medium leading-6 sm:text-[15px]">
+        <p className="relative mt-2 text-sm font-medium leading-6 text-slate-300 sm:text-[15px]">
           {aboutProfile.education}
         </p>
-        <p className="mt-1 text-sm font-medium leading-6 sm:text-[15px]">
+        <span className="relative mt-3 inline-block rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1 text-sm font-medium text-cyan-300">
           {aboutProfile.meta}
-        </p>
+        </span>
       </div>
     </div>
   );
