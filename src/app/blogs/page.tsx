@@ -5,23 +5,82 @@ import Navbar from "@/components/navbar/Navbar";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Container from "@/components/ui/Container";
 import BlogCard from "@/components/blogs/BlogCard";
+import JsonLd from "@/components/seo/JsonLd";
 import { getBlogs } from "@/lib/api";
 import { mergeBlogsList } from "@/lib/portfolio-mapper";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+const BLOGS_TITLE = "Blog & Engineering Articles";
+const BLOGS_DESCRIPTION =
+  "Practical articles on Next.js, React, Node.js, MongoDB, AI workflows, and high-performance full-stack web architecture by Tarif Hasan Samin.";
+
 export const metadata: Metadata = {
-  title: "Blogs | TARIF HASAN SAMIN",
-  description:
-    "Articles on Next.js, React, full-stack engineering, backend architecture, and modern web development.",
+  title: BLOGS_TITLE,
+  description: BLOGS_DESCRIPTION,
+  alternates: {
+    canonical: "/blogs",
+  },
+  openGraph: {
+    type: "website",
+    url: absoluteUrl("/blogs"),
+    siteName: SITE_NAME,
+    title: `${BLOGS_TITLE} | ${SITE_NAME}`,
+    description: BLOGS_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BLOGS_TITLE} | ${SITE_NAME}`,
+    description: BLOGS_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default async function BlogsPage() {
   const apiBlogs = await getBlogs();
   const blogs = mergeBlogsList(apiBlogs);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${absoluteUrl("/blogs")}#webpage`,
+        url: absoluteUrl("/blogs"),
+        name: `${BLOGS_TITLE} | ${SITE_NAME}`,
+        description: BLOGS_DESCRIPTION,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blogs",
+            item: absoluteUrl("/blogs"),
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar />
       <main className="w-full overflow-x-hidden bg-[#1f242d]">
         <section className="section-shell" aria-labelledby="all-blogs-heading">
@@ -42,6 +101,7 @@ export default async function BlogsPage() {
 
             <SectionHeading
               id="all-blogs-heading"
+              as="h1"
               prefix="All"
               accent="Blogs"
             />

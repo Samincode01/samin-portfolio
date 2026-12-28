@@ -1,9 +1,10 @@
 import AccentText from "@/components/ui/AccentText";
 
-export default function SectionHeading({ id, prefix, accent }) {
+export default function SectionHeading({ id, prefix, accent, as = "h2" }) {
+  const Tag = as;
   return (
-    <h2 id={id} className="section-heading">
+    <Tag id={id} className="section-heading">
       {prefix} <AccentText>{accent}</AccentText>
-    </h2>
+    </Tag>
   );
 }

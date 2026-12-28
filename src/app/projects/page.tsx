@@ -5,23 +5,82 @@ import Navbar from "@/components/navbar/Navbar";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import AllProjectsGrid from "@/components/projects/AllProjectsGrid";
+import JsonLd from "@/components/seo/JsonLd";
 import { getProjects } from "@/lib/api";
 import { mergeProjectsList } from "@/lib/portfolio-mapper";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+const PROJECTS_TITLE = "Projects & Full-Stack Builds";
+const PROJECTS_DESCRIPTION =
+  "Explore full-stack web applications, SaaS platforms, and e-commerce projects built with React, Next.js, Node.js, and MongoDB by Tarif Hasan Samin.";
+
 export const metadata: Metadata = {
-  title: "All Projects | TARIF HASAN SAMIN",
-  description:
-    "Explore full-stack web applications, SaaS platforms, and e-commerce projects built by Tarif Hasan Samin.",
+  title: PROJECTS_TITLE,
+  description: PROJECTS_DESCRIPTION,
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    type: "website",
+    url: absoluteUrl("/projects"),
+    siteName: SITE_NAME,
+    title: `${PROJECTS_TITLE} | ${SITE_NAME}`,
+    description: PROJECTS_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PROJECTS_TITLE} | ${SITE_NAME}`,
+    description: PROJECTS_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default async function AllProjectsPage() {
   const apiProjects = await getProjects();
   const projects = mergeProjectsList(apiProjects);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${absoluteUrl("/projects")}#webpage`,
+        url: absoluteUrl("/projects"),
+        name: `${PROJECTS_TITLE} | ${SITE_NAME}`,
+        description: PROJECTS_DESCRIPTION,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: absoluteUrl("/projects"),
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar />
       <main className="w-full overflow-x-hidden bg-[#1f242d]">
         <section
@@ -45,6 +104,7 @@ export default async function AllProjectsPage() {
 
             <SectionHeading
               id="all-projects-heading"
+              as="h1"
               prefix="All"
               accent="Projects"
             />

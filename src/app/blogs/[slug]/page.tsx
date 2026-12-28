@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HiArrowLeft, HiOutlineClock } from "react-icons/hi2";
@@ -7,9 +8,18 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import Container from "@/components/ui/Container";
 import TechBadge from "@/components/ui/TechBadge";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { getBlogBySlug } from "@/data/blogs";
+import JsonLd from "@/components/seo/JsonLd";
+import { getBlogBySlug, type Blog } from "@/data/blogs";
 import { getBlogBySlugApi } from "@/lib/api";
 import { mapApiBlogToBlog } from "@/lib/portfolio-mapper";
+import {
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  resolveSocialImage,
+  toValidIsoDate,
+  truncateDescription,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -17,40 +27,163 @@ type BlogDetailsPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-async function resolveBlog(slug: string) {
-  const fromApi = await getBlogBySlugApi(slug);
-  if (fromApi) {
-    return mapApiBlogToBlog(fromApi);
-  }
-  return getBlogBySlug(slug) ?? null;
-}
+type ResolvedBlog = {
+  blog: Blog;
+  publishedTime?: string;
+  modifiedTime?: string;
+  rawCoverImage?: string;
+};
+
+const getPublishedBlog = cache(
+  async (slug: string): Promise<ResolvedBlog | null> => {
+    const fromApi = await getBlogBySlugApi(slug);
+    if (fromApi) {
+      if (fromApi.isPublished === false) {
+        return null;
+      }
+      return {
+        blog: mapApiBlogToBlog(fromApi),
+        publishedTime: toValidIsoDate(fromApi.publishedAt || fromApi.createdAt),
+        modifiedTime: toValidIsoDate(fromApi.updatedAt),
+        rawCoverImage: fromApi.coverImage,
+      };
+    }
+
+    const fallback = getBlogBySlug(slug);
+    if (!fallback) return null;
+
+    return {
+      blog: fallback,
+      publishedTime: toValidIsoDate(fallback.publishDate),
+      rawCoverImage: fallback.image,
+    };
+  },
+);
 
 export async function generateMetadata({
   params,
 }: BlogDetailsPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const blog = await resolveBlog(slug);
+  const resolved = await getPublishedBlog(slug);
 
-  if (!blog) {
-    return { title: "Blog Not Found" };
+  if (!resolved) {
+    return {
+      title: "Article Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
   }
 
+  const { blog, publishedTime, modifiedTime, rawCoverImage } = resolved;
+  const canonicalPath = `/blogs/${blog.slug}`;
+  const description = truncateDescription(
+    blog.excerpt || blog.fullContent.join(" "),
+  );
+  const socialImage = resolveSocialImage(rawCoverImage || blog.image, blog.title);
+
   return {
-    title: `${blog.title} | TARIF HASAN SAMIN`,
-    description: blog.excerpt,
+    title: blog.title,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "article",
+      url: absoluteUrl(canonicalPath),
+      siteName: SITE_NAME,
+      title: blog.title,
+      description,
+      ...(publishedTime ? { publishedTime } : {}),
+      ...(modifiedTime ? { modifiedTime } : {}),
+      authors: [SITE_NAME],
+      ...(blog.tags.length > 0 ? { tags: blog.tags } : {}),
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description,
+      images: [socialImage],
+    },
   };
 }
 
 export default async function BlogDetailsPage({ params }: BlogDetailsPageProps) {
   const { slug } = await params;
-  const blog = await resolveBlog(slug);
+  const resolved = await getPublishedBlog(slug);
 
-  if (!blog) {
+  if (!resolved) {
     notFound();
   }
 
+  const { blog, publishedTime, modifiedTime, rawCoverImage } = resolved;
+  const pageUrl = absoluteUrl(`/blogs/${blog.slug}`);
+  const description = truncateDescription(
+    blog.excerpt || blog.fullContent.join(" "),
+  );
+  const socialImage = resolveSocialImage(rawCoverImage || blog.image, blog.title);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${pageUrl}#article`,
+        headline: blog.title,
+        description,
+        image: socialImage.url,
+        url: pageUrl,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": pageUrl,
+        },
+        ...(publishedTime ? { datePublished: publishedTime } : {}),
+        ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+        author: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
+        publisher: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
+        ...(blog.tags.length > 0 ? { keywords: blog.tags.join(", ") } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blogs",
+            item: absoluteUrl("/blogs"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: blog.title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar />
       <main className="overflow-x-hidden bg-[#1f242d] text-white">
         <article>

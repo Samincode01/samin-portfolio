@@ -10,17 +10,71 @@ import Projects from "@/components/projects/Projects";
 import WhyWorkWithMe from "@/components/why-work-with-me/WhyWorkWithMe";
 import FeaturedBlogs from "@/components/blogs/FeaturedBlogs";
 import Contact from "@/components/contact/Contact";
+import JsonLd from "@/components/seo/JsonLd";
 import { getPortfolio } from "@/lib/api";
 import { hydratePortfolio } from "@/lib/portfolio-mapper";
+import {
+  DEFAULT_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  resolveSocialImage,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default async function Home() {
   const apiData = await getPortfolio();
   const portfolio = hydratePortfolio(apiData);
 
+  const sameAs = portfolio.contact.socials
+    .map((s) => s.href)
+    .filter((href) => typeof href === "string" && href.startsWith("https://"));
+
+  const emailMethod = portfolio.contact.methods.find((m) => m.id === "email");
+  const knowsAbout = portfolio.skillCategories
+    .flatMap((cat) => cat.skills.map((s) => s.name))
+    .slice(0, 20);
+
+  const personImage = resolveSocialImage(
+    portfolio.hero.image,
+    portfolio.hero.name,
+  ).url;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        jobTitle: portfolio.aboutProfile.role || "Full-Stack Developer",
+        description: portfolio.hero.introduction || DEFAULT_DESCRIPTION,
+        image: personImage,
+        ...(emailMethod?.value ? { email: `mailto:${emailMethod.value}` } : {}),
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+        ...(knowsAbout.length > 0 ? { knowsAbout } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        description: DEFAULT_DESCRIPTION,
+        publisher: { "@id": `${SITE_URL}/#person` },
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <Navbar />
       <main className="w-full overflow-x-hidden">
         <Hero data={portfolio.hero} />

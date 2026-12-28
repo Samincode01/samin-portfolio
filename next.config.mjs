@@ -1,3 +1,7 @@
+const adminPath = (
+  process.env.NEXT_PUBLIC_ADMIN_PATH || "/portal-samin-99"
+).replace(/\/+$/, "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
@@ -23,6 +27,28 @@ const nextConfig = {
         pathname: "/**",
       },
     ],
+  },
+  async headers() {
+    const noIndexHeader = [
+      {
+        key: "X-Robots-Tag",
+        value: "noindex, nofollow, noarchive, nosnippet",
+      },
+    ];
+    return [
+      {
+        source: adminPath,
+        headers: noIndexHeader,
+      },
+      {
+        source: `${adminPath}/:path*`,
+        headers: noIndexHeader,
+      },
+      {
+        source: "/api/:path*",
+        headers: noIndexHeader,
+      },
+    ];
   },
 };
 
