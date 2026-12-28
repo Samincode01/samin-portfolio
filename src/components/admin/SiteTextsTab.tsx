@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  HiOutlineArrowPath,
   HiOutlineArrowTopRightOnSquare,
   HiOutlineArrowUpTray,
   HiOutlineChevronDown,
   HiOutlineDocumentText,
   HiOutlineEye,
 } from "react-icons/hi2";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import {
   getAdminSiteContent,
   resolveResumeUrl,
@@ -71,9 +73,14 @@ const INITIAL_STATE: ApiSiteContent = {
     whatsappNumber: "+8801788209907",
     whatsappLabel: "Chat on WhatsApp",
   },
+  heroImage: "",
   resumeUrl: "/resume/resume.pdf",
   resumeFileName: "Tarif_Hasan_Samin_Resume.pdf",
 };
+
+const HEX_CLIP =
+  "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
+const DEFAULT_HERO_IMAGE = "/images/hero.jpg";
 
 function formatFileSize(bytes?: number): string | null {
   if (!bytes || bytes <= 0) return null;
@@ -188,6 +195,7 @@ export default function SiteTextsTab({ showToast, onPreview }: Props) {
             badges: badges.slice(0, 4),
           },
           contact: { ...INITIAL_STATE.contact, ...data.contact },
+          heroImage: data.heroImage || "",
           resumeUrl: data.resumeUrl || INITIAL_STATE.resumeUrl,
           resumeFileName: data.resumeFileName || INITIAL_STATE.resumeFileName,
           resumeSize: data.resumeSize,
@@ -226,6 +234,7 @@ export default function SiteTextsTab({ showToast, onPreview }: Props) {
           badges: cleanedBadges,
         },
         contact: form.contact,
+        heroImage: form.heroImage?.trim() || "",
         resumeUrl: form.resumeUrl?.trim() || "/resume/resume.pdf",
         resumeFileName:
           form.resumeFileName?.trim() || "Tarif_Hasan_Samin_Resume.pdf",
@@ -459,6 +468,73 @@ export default function SiteTextsTab({ showToast, onPreview }: Props) {
                     className={inputCls}
                   />
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Hero Portrait Image Manager */}
+          <div className="md:col-span-2">
+            <div className="rounded-xl border border-cyan-400/25 bg-[#0f172a]/80 p-4 sm:p-5">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
+                    Hero Portrait Image
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    Displayed inside the hexagonal portrait frame on the homepage
+                    hero. Active:{" "}
+                    <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[11px] text-slate-200">
+                      {form.heroImage?.trim() || DEFAULT_HERO_IMAGE}
+                    </code>
+                  </p>
+                </div>
+
+                {form.heroImage?.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => setForm({ ...form, heroImage: "" })}
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300"
+                  >
+                    <HiOutlineArrowPath size={13} />
+                    <span>Reset to Default</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[200px_minmax(0,1fr)]">
+                {/* Live Hexagonal Preview */}
+                <div className="mx-auto w-full max-w-[190px]">
+                  <div className="relative aspect-[5/6] w-full drop-shadow-[0_0_20px_rgba(0,238,255,0.3)]">
+                    <div
+                      className="absolute inset-0 bg-[#00eeff]"
+                      style={{ clipPath: HEX_CLIP }}
+                    />
+                    <div
+                      className="absolute inset-[4px] overflow-hidden bg-white"
+                      style={{ clipPath: HEX_CLIP }}
+                    >
+                      <OptimizedImage
+                        src={form.heroImage?.trim() || DEFAULT_HERO_IMAGE}
+                        alt="Hero hexagon portrait preview"
+                        fill
+                        sizes="200px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  </div>
+                  <p className="mt-2.5 text-center text-[11px] text-slate-400">
+                    Live Hexagon Preview
+                  </p>
+                </div>
+
+                <ImageUploader
+                  label="Upload or Paste Hero Image URL"
+                  value={form.heroImage || ""}
+                  onChange={(url) => setForm({ ...form, heroImage: url })}
+                  aspectClass="aspect-[5/6] max-h-56"
+                  placeholder={`${DEFAULT_HERO_IMAGE} or https://i.ibb.co/...`}
+                  helperText="Leave empty to use the default local /images/hero.jpg portrait."
+                />
               </div>
             </div>
           </div>

@@ -263,7 +263,7 @@ export function hydratePortfolio(
     designation: sc?.hero?.designation || heroData.designation,
     introduction: sc?.hero?.subtitle || heroData.introduction,
     image:
-      isValidImageSrc(sc?.hero?.image) ? sc!.hero!.image! : heroData.image,
+      normalizeImageUrl(sc?.heroImage || sc?.hero?.image) || heroData.image,
     resumeUrl: resolveResumeUrl(sc?.resumeUrl || sc?.hero?.resumeUrl),
     resumeFileName: sc?.resumeFileName || "Tarif_Hasan_Samin_Resume.pdf",
   };

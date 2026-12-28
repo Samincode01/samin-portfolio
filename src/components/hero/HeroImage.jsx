@@ -5,7 +5,10 @@ import { IMAGE_SIZES } from "@/lib/constants";
 const HEX_CLIP =
   "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
 
-export default function HeroImage() {
+export default function HeroImage({ image, alt } = {}) {
+  const src = image || heroData.image;
+  const label = alt || heroData.name;
+
   return (
     <div className="relative mx-auto w-full max-w-full sm:max-w-[360px] lg:max-w-[400px]">
       <div
@@ -19,12 +22,12 @@ export default function HeroImage() {
           style={{ clipPath: HEX_CLIP }}
         />
         <div
-          className="absolute inset-[5px] overflow-hidden sm:inset-[6px]"
+          className="absolute inset-[5px] overflow-hidden bg-white sm:inset-[6px]"
           style={{ clipPath: HEX_CLIP }}
         >
           <OptimizedImage
-            src={heroData.image}
-            alt={heroData.name}
+            src={src}
+            alt={label}
             fill
             priority
             sizes={IMAGE_SIZES.heroPortrait}

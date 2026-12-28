@@ -66,6 +66,7 @@ export type ApiSiteContent = {
     whatsappLabel?: string;
     whatsappUrl?: string;
   };
+  heroImage?: string;
   resumeUrl?: string;
   resumeFileName?: string;
   resumeSize?: number;

@@ -125,7 +125,7 @@ export default function Hero({ data }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: reduce ? 0 : 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
         >
-          <HeroImage />
+          <HeroImage image={content.image} alt={content.name} />
         </motion.div>
       </Container>
     </section>
