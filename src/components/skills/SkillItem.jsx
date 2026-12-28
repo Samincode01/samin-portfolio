@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { HiOutlineCodeBracket } from "react-icons/hi2";
 import { useSafeReducedMotion } from "@/lib/motion";
 import { skillIconColors, skillIconMap } from "@/lib/skillIcons";
 import { cn } from "@/lib/cn";
@@ -10,7 +11,7 @@ export default function SkillItem({ skill }) {
   const [value, setValue] = useState(0);
   const itemRef = useRef(null);
   const reduce = useSafeReducedMotion();
-  const Icon = skillIconMap[skill.icon];
+  const Icon = skillIconMap[skill.icon] ?? HiOutlineCodeBracket;
   const colorClass = skillIconColors[skill.icon] ?? "text-[#00eeff]";
 
   useEffect(() => {

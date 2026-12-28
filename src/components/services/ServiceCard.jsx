@@ -2,19 +2,9 @@
 
 import { motion } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/motion";
-import {
-  HiOutlineComputerDesktop,
-  HiOutlineCodeBracket,
-  HiOutlineSparkles,
-} from "react-icons/hi2";
+import { DynamicIcon } from "@/lib/icons";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
-
-const iconMap = {
-  monitor: HiOutlineComputerDesktop,
-  code: HiOutlineCodeBracket,
-  sparkles: HiOutlineSparkles,
-};
 
 export default function ServiceCard({
   title,
@@ -23,7 +13,6 @@ export default function ServiceCard({
   href = "/#projects",
   buttonText = "Read More",
 }) {
-  const Icon = iconMap[icon] ?? HiOutlineCodeBracket;
   const reduce = useSafeReducedMotion();
 
   return (
@@ -49,7 +38,7 @@ export default function ServiceCard({
               }
         }
       >
-        <Icon size={50} className="text-[#00eeff]" aria-hidden="true" />
+        <DynamicIcon name={icon} size={50} className="text-[#00eeff]" />
       </motion.div>
 
       <h3 className="mt-5 text-xl font-bold text-[#00eeff] sm:mt-6 sm:text-2xl">

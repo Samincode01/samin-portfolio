@@ -9,11 +9,15 @@ import ContactCard from "@/components/contact/ContactCard";
 import { Reveal, RevealItem, RevealStagger } from "@/components/ui/Reveal";
 import { contactData } from "@/data/contactData";
 
-export default function Contact() {
+export default function Contact({ contact, header }) {
+  const data = contact ?? contactData;
+  const prefix = header?.prefix ?? "Contact";
+  const accent = header?.accent ?? "Me";
+
   return (
     <Section id="contact" aria-labelledby="contact-heading">
       <Reveal>
-        <SectionHeading id="contact-heading" prefix="Contact" accent="Me" />
+        <SectionHeading id="contact-heading" prefix={prefix} accent={accent} />
       </Reveal>
 
       <div className="grid grid-cols-1 items-start gap-10 md:gap-12 lg:grid-cols-2 lg:gap-16">
@@ -21,7 +25,7 @@ export default function Contact() {
           <Logo />
 
           <p className="mt-5 max-w-md text-sm leading-7 text-[#9ca3af] sm:mt-6 sm:text-base sm:leading-8">
-            {contactData.message}
+            {data.message}
           </p>
 
           <div className="mt-7 sm:mt-8">
@@ -29,7 +33,7 @@ export default function Contact() {
               Social Profiles
             </p>
             <SocialIconList
-              socials={contactData.socials}
+              socials={data.socials}
               itemClassName="h-11 w-11"
             />
           </div>
@@ -42,7 +46,7 @@ export default function Contact() {
             </h3>
           </Reveal>
           <RevealStagger className="grid grid-cols-1 gap-3 sm:gap-4">
-            {contactData.methods.map((method) => (
+            {data.methods.map((method) => (
               <RevealItem key={method.id}>
                 <ContactCard
                   label={method.label}

@@ -2,13 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/motion";
-import {
-  HiOutlineCodeBracket,
-  HiOutlineHandThumbUp,
-  HiOutlineRocketLaunch,
-  HiOutlineSparkles,
-  HiOutlineSquare3Stack3D,
-} from "react-icons/hi2";
+import { DynamicIcon } from "@/lib/icons";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import AccentText from "@/components/ui/AccentText";
@@ -16,15 +10,7 @@ import { Reveal, RevealItem, RevealStagger } from "@/components/ui/Reveal";
 import { whyWorkWithMeData } from "@/data/whyWorkWithMe";
 import { cn } from "@/lib/cn";
 
-const iconMap = {
-  code: HiOutlineCodeBracket,
-  layers: HiOutlineSquare3Stack3D,
-  speed: HiOutlineRocketLaunch,
-  handshake: HiOutlineHandThumbUp,
-};
-
 function ValueCard({ item }) {
-  const Icon = iconMap[item.icon] ?? HiOutlineSparkles;
   const reduce = useSafeReducedMotion();
 
   return (
@@ -57,7 +43,7 @@ function ValueCard({ item }) {
                 }
           }
         >
-          <Icon size={20} aria-hidden="true" />
+          <DynamicIcon name={item.icon} size={20} />
         </motion.span>
 
         <h3 className="min-w-0 text-base font-bold text-white sm:text-lg">
@@ -72,8 +58,21 @@ function ValueCard({ item }) {
   );
 }
 
-export default function WhyWorkWithMe() {
+export default function WhyWorkWithMe({ points, leftContent, header }) {
   const reduce = useSafeReducedMotion();
+  const cards = points && points.length > 0 ? points : whyWorkWithMeData.points;
+  const stats =
+    leftContent?.stats && leftContent.stats.length > 0
+      ? leftContent.stats
+      : whyWorkWithMeData.stats;
+  const intro = leftContent?.intro || whyWorkWithMeData.intro;
+  const headline = leftContent?.headline || "Built to impress. Engineered to last.";
+  const prefix = header?.prefix ?? "Why Work";
+  const accent = header?.accent ?? "With Me";
+
+  const dotIdx = headline.indexOf(". ");
+  const headlineLead = dotIdx > -1 ? headline.slice(0, dotIdx + 1) : headline;
+  const headlineAccent = dotIdx > -1 ? headline.slice(dotIdx + 2) : "";
 
   return (
     <Section id="why-work-with-me" aria-labelledby="why-work-heading">
@@ -85,23 +84,23 @@ export default function WhyWorkWithMe() {
       <Reveal>
         <SectionHeading
           id="why-work-heading"
-          prefix="Why Work"
-          accent="With Me"
+          prefix={prefix}
+          accent={accent}
         />
       </Reveal>
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
         <Reveal className="min-w-0">
           <p className="text-2xl font-bold leading-snug text-white sm:text-3xl lg:text-4xl lg:leading-tight">
-            Built to impress.{" "}
-            <AccentText>Engineered to last.</AccentText>
+            {headlineLead}{" "}
+            {headlineAccent && <AccentText>{headlineAccent}</AccentText>}
           </p>
           <p className="mt-5 max-w-md text-sm leading-7 text-[#9ca3af] sm:text-[15px] sm:leading-8">
-            {whyWorkWithMeData.intro}
+            {intro}
           </p>
 
           <RevealStagger className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
-            {whyWorkWithMeData.stats.map((stat) => (
+            {stats.map((stat) => (
               <RevealItem key={stat.id}>
                 <motion.div
                   className="rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-4 text-center backdrop-blur-sm sm:px-5 sm:py-5"
@@ -128,7 +127,7 @@ export default function WhyWorkWithMe() {
         </Reveal>
 
         <RevealStagger className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {whyWorkWithMeData.points.map((item) => (
+          {cards.map((item) => (
             <RevealItem key={item.id} className="h-full">
               <ValueCard item={item} />
             </RevealItem>

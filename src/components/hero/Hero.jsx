@@ -12,7 +12,8 @@ import { heroData } from "@/data/heroData";
 import { IMAGE_SIZES } from "@/lib/constants";
 import { fadeUp, fadeUpReduced } from "@/lib/motion";
 
-export default function Hero() {
+export default function Hero({ data }) {
+  const content = data ?? heroData;
   const reduce = useSafeReducedMotion();
   const variants = reduce ? fadeUpReduced : fadeUp;
 
@@ -56,7 +57,7 @@ export default function Hero() {
             variants={variants}
             className="mb-2 text-sm font-semibold tracking-wide text-[#00eeff] sm:mb-2.5 sm:text-base md:text-lg"
           >
-            {heroData.greeting}
+            {content.greeting}
           </motion.p>
 
           <motion.h1
@@ -64,22 +65,22 @@ export default function Hero() {
             variants={variants}
             className="break-words text-3xl font-bold uppercase tracking-wide text-white sm:text-4xl md:text-5xl lg:text-6xl"
           >
-            {heroData.name}
+            {content.name}
           </motion.h1>
 
           <motion.p
             variants={variants}
             className="mt-3 text-lg font-semibold text-white sm:mt-4 sm:text-xl md:text-2xl lg:text-3xl"
           >
-            {heroData.designationPrefix}{" "}
-            <AccentText>{heroData.designation}</AccentText>
+            {content.designationPrefix}{" "}
+            <AccentText>{content.designation}</AccentText>
           </motion.p>
 
           <motion.p
             variants={variants}
             className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#cfd5de] sm:mt-5 sm:text-[15px] sm:leading-8 lg:mx-0"
           >
-            {heroData.introduction}
+            {content.introduction}
           </motion.p>
 
           <motion.div
@@ -87,7 +88,7 @@ export default function Hero() {
             className="mt-8 flex justify-center sm:mt-9 lg:justify-start"
           >
             <SocialIconList
-              socials={heroData.socials}
+              socials={content.socials}
               className="justify-center gap-3.5 sm:gap-4 lg:justify-start"
               itemClassName="h-10 w-10 sm:h-11 sm:w-11"
             />
@@ -98,8 +99,8 @@ export default function Hero() {
             className="mt-8 flex flex-col items-stretch justify-center gap-3.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:justify-start"
           >
             <ButtonLink
-              href={heroData.resumeUrl}
-              download
+              href={content.resumeUrl}
+              download={content.resumeFileName || true}
               variant="primary"
               size="lg"
               className="w-full sm:w-auto"
@@ -108,7 +109,7 @@ export default function Hero() {
             </ButtonLink>
 
             <ButtonLink
-              href={heroData.hireMeHref}
+              href={content.hireMeHref}
               variant="outline"
               size="lg"
               className="w-full sm:w-auto"

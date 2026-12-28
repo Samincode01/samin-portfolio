@@ -2,21 +2,30 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/navbar/Navbar";
 import ProjectDetailsContent from "@/components/projects/ProjectDetailsContent";
-import { getProjectById, projectsData } from "@/data/projects";
+import { getProjectById } from "@/data/projects";
+import { getProjects } from "@/lib/api";
+import { mapApiProjectToProject } from "@/lib/portfolio-mapper";
+
+export const dynamic = "force-dynamic";
 
 type ProjectDetailsPageProps = {
   params: Promise<{ id: string }>;
 };
 
-export function generateStaticParams() {
-  return projectsData.map((project) => ({ id: project.id }));
+async function resolveProject(id: string) {
+  const apiProjects = await getProjects();
+  const fromApi = apiProjects?.find((p) => p._id === id);
+  if (fromApi) {
+    return mapApiProjectToProject(fromApi);
+  }
+  return getProjectById(id) ?? null;
 }
 
 export async function generateMetadata({
   params,
 }: ProjectDetailsPageProps): Promise<Metadata> {
   const { id } = await params;
-  const project = getProjectById(id);
+  const project = await resolveProject(id);
 
   if (!project) {
     return { title: "Project Not Found" };
@@ -32,7 +41,7 @@ export default async function ProjectDetailsPage({
   params,
 }: ProjectDetailsPageProps) {
   const { id } = await params;
-  const project = getProjectById(id);
+  const project = await resolveProject(id);
 
   if (!project) {
     notFound();

@@ -5,7 +5,10 @@ import Navbar from "@/components/navbar/Navbar";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import AllProjectsGrid from "@/components/projects/AllProjectsGrid";
-import { projectsData } from "@/data/projects";
+import { getProjects } from "@/lib/api";
+import { mergeProjectsList } from "@/lib/portfolio-mapper";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "All Projects | TARIF HASAN SAMIN",
@@ -13,7 +16,10 @@ export const metadata: Metadata = {
     "Explore full-stack web applications, SaaS platforms, and e-commerce projects built by Tarif Hasan Samin.",
 };
 
-export default function AllProjectsPage() {
+export default async function AllProjectsPage() {
+  const apiProjects = await getProjects();
+  const projects = mergeProjectsList(apiProjects);
+
   return (
     <>
       <Navbar />
@@ -48,7 +54,7 @@ export default function AllProjectsPage() {
               platforms, and e-commerce builds.
             </p>
 
-            <AllProjectsGrid projects={projectsData} />
+            <AllProjectsGrid projects={projects} />
           </Container>
         </section>
       </main>

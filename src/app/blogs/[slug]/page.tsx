@@ -7,35 +7,43 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import Container from "@/components/ui/Container";
 import TechBadge from "@/components/ui/TechBadge";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { blogsData, getBlogBySlug } from "@/data/blogs";
+import { getBlogBySlug } from "@/data/blogs";
+import { getBlogBySlugApi } from "@/lib/api";
+import { mapApiBlogToBlog } from "@/lib/portfolio-mapper";
+
+export const dynamic = "force-dynamic";
 
 type BlogDetailsPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return blogsData.map((blog) => ({ slug: blog.slug }));
+async function resolveBlog(slug: string) {
+  const fromApi = await getBlogBySlugApi(slug);
+  if (fromApi) {
+    return mapApiBlogToBlog(fromApi);
+  }
+  return getBlogBySlug(slug) ?? null;
 }
 
 export async function generateMetadata({
   params,
 }: BlogDetailsPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const blog = getBlogBySlug(slug);
+  const blog = await resolveBlog(slug);
 
   if (!blog) {
     return { title: "Blog Not Found" };
   }
 
   return {
-    title: `${blog.title} | MD RIEAD MIA`,
+    title: `${blog.title} | TARIF HASAN SAMIN`,
     description: blog.excerpt,
   };
 }
 
 export default async function BlogDetailsPage({ params }: BlogDetailsPageProps) {
   const { slug } = await params;
-  const blog = getBlogBySlug(slug);
+  const blog = await resolveBlog(slug);
 
   if (!blog) {
     notFound();
@@ -94,24 +102,38 @@ export default async function BlogDetailsPage({ params }: BlogDetailsPageProps) 
             </div>
 
             <div className="mt-8 space-y-5 sm:mt-10">
-              {blog.fullContent.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="max-w-3xl text-sm leading-7 text-[#cfd5de] sm:text-[15px] sm:leading-8"
-                >
-                  {paragraph}
-                </p>
-              ))}
+              {blog.fullContent.map((block, index) => {
+                if (block.startsWith("## ")) {
+                  return (
+                    <h2
+                      key={`${index}-${block.slice(0, 20)}`}
+                      className="max-w-3xl pt-3 text-xl font-bold text-white sm:text-2xl"
+                    >
+                      {block.replace(/^##\s+/, "")}
+                    </h2>
+                  );
+                }
+                return (
+                  <p
+                    key={`${index}-${block.slice(0, 20)}`}
+                    className="max-w-3xl whitespace-pre-line text-sm leading-7 text-[#cfd5de] sm:text-[15px] sm:leading-8"
+                  >
+                    {block}
+                  </p>
+                );
+              })}
             </div>
 
-            <div className="mt-10 sm:mt-12">
-              <h2 className="text-lg font-bold sm:text-xl">Tags</h2>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {blog.tags.map((tag) => (
-                  <TechBadge key={tag}>{tag}</TechBadge>
-                ))}
+            {blog.tags.length > 0 && (
+              <div className="mt-10 sm:mt-12">
+                <h2 className="text-lg font-bold sm:text-xl">Tags</h2>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {blog.tags.map((tag) => (
+                    <TechBadge key={tag}>{tag}</TechBadge>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </Container>
         </article>
       </main>

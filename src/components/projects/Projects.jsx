@@ -8,23 +8,28 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import { Reveal, RevealItem, RevealStagger } from "@/components/ui/Reveal";
 import { getFeaturedProjects } from "@/data/projects";
 
-export default function Projects() {
-  const featuredProjects = getFeaturedProjects();
+export default function Projects({ projects, header }) {
+  const featuredProjects =
+    projects && projects.length > 0 ? projects.slice(0, 3) : getFeaturedProjects();
+  const prefix = header?.prefix ?? "Featured";
+  const accent = header?.accent ?? "Projects";
+  const subtitle =
+    header?.subtitle ??
+    "Selected full-stack web applications showcasing clean architecture, responsive UI, and production-ready engineering.";
 
   return (
     <Section id="projects" aria-labelledby="projects-heading">
       <Reveal>
         <SectionHeading
           id="projects-heading"
-          prefix="Featured"
-          accent="Projects"
+          prefix={prefix}
+          accent={accent}
         />
       </Reveal>
 
       <Reveal>
         <p className="mx-auto mb-10 max-w-2xl text-center text-sm leading-7 text-[#9ca3af] sm:mb-12 sm:text-[15px] sm:leading-8">
-          Selected full-stack web applications showcasing clean architecture,
-          responsive UI, and production-ready engineering.
+          {subtitle}
         </p>
       </Reveal>
 

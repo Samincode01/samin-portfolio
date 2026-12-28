@@ -2,7 +2,8 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 import { aboutProfile } from "@/data/aboutData";
 import { IMAGE_SIZES } from "@/lib/constants";
 
-export default function ProfileCard() {
+export default function ProfileCard({ profile }) {
+  const data = profile ?? aboutProfile;
   return (
     <div className="relative mx-auto w-full max-w-[260px] pt-[4.5rem] sm:max-w-[280px] sm:pt-16 lg:max-w-[300px]">
       <div
@@ -13,8 +14,8 @@ export default function ProfileCard() {
       <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2">
         <div className="relative h-[130px] w-[130px] overflow-hidden rounded-full ring-2 ring-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.45)] sm:h-[140px] sm:w-[140px] lg:h-[150px] lg:w-[150px]">
           <OptimizedImage
-            src={aboutProfile.image}
-            alt={aboutProfile.name}
+            src={data.image}
+            alt={data.name}
             fill
             sizes={IMAGE_SIZES.profile}
             className="object-cover"
@@ -29,16 +30,16 @@ export default function ProfileCard() {
         />
 
         <h3 className="relative text-lg font-bold uppercase tracking-wide text-white sm:text-xl lg:text-2xl">
-          {aboutProfile.name}
+          {data.name}
         </h3>
         <p className="relative mt-2.5 text-sm font-semibold leading-6 text-cyan-400 sm:text-[15px]">
-          {aboutProfile.role}
+          {data.role}
         </p>
         <p className="relative mt-2 text-sm font-medium leading-6 text-slate-300 sm:text-[15px]">
-          {aboutProfile.education}
+          {data.education}
         </p>
         <span className="relative mt-3 inline-block rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1 text-sm font-medium text-cyan-300">
-          {aboutProfile.meta}
+          {data.meta}
         </span>
       </div>
     </div>
