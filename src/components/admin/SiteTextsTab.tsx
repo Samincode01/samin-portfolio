@@ -2,12 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  HiOutlineArrowDown,
   HiOutlineArrowPath,
   HiOutlineArrowTopRightOnSquare,
+  HiOutlineArrowUp,
   HiOutlineArrowUpTray,
   HiOutlineChevronDown,
   HiOutlineDocumentText,
   HiOutlineEye,
+  HiOutlinePlus,
+  HiOutlineTrash,
 } from "react-icons/hi2";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import {
@@ -15,10 +19,15 @@ import {
   resolveResumeUrl,
   updateSiteContent,
   uploadResumePdf,
+  type ApiFooterQuickLink,
   type ApiSiteContent,
   type ApiWhyBadge,
 } from "@/lib/api";
-import { formatBlogDate } from "@/lib/portfolio-mapper";
+import {
+  formatBlogDate,
+  formatFooterCopyright,
+} from "@/lib/portfolio-mapper";
+import { contactData } from "@/data/contactData";
 import ImageUploader from "@/components/admin/ImageUploader";
 import type { PreviewTarget } from "@/components/admin/PreviewModal";
 import { cn } from "@/lib/cn";
@@ -28,7 +37,24 @@ type Props = {
   onPreview?: (target: PreviewTarget) => void;
 };
 
-type SectionKey = "hero" | "profile" | "headers" | "whyLeft" | "contact";
+type SectionKey =
+  | "hero"
+  | "profile"
+  | "headers"
+  | "whyLeft"
+  | "contact"
+  | "footer";
+
+const DEFAULT_QUICK_LINKS: ApiFooterQuickLink[] = [
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Education", href: "/#education" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Contact", href: "/#contact" },
+];
 
 const EMPTY_BADGES: ApiWhyBadge[] = [
   { title: "Full-Stack", subtitle: "Frontend to Database" },
@@ -76,6 +102,13 @@ const INITIAL_STATE: ApiSiteContent = {
   heroImage: "",
   resumeUrl: "/resume/resume.pdf",
   resumeFileName: "Tarif_Hasan_Samin_Resume.pdf",
+  footerBrandName: "SAMIN",
+  footerDescription:
+    "Full-stack developer building modern, responsive, and scalable web applications with a focus on clean code and seamless user experiences.",
+  footerQuickLinksHeading: "QUICK LINKS",
+  footerSocialLinksHeading: "SOCIAL LINKS",
+  footerQuickLinks: DEFAULT_QUICK_LINKS,
+  footerCopyright: "Copyright © {year} by SAMIN | All Rights Reserved.",
 };
 
 const HEX_CLIP =
@@ -147,6 +180,7 @@ export default function SiteTextsTab({ showToast, onPreview }: Props) {
     headers: false,
     whyLeft: false,
     contact: false,
+    footer: false,
   });
 
   const toggleSection = (key: SectionKey) => {
@@ -200,6 +234,22 @@ export default function SiteTextsTab({ showToast, onPreview }: Props) {
           resumeFileName: data.resumeFileName || INITIAL_STATE.resumeFileName,
           resumeSize: data.resumeSize,
           resumeUpdatedAt: data.resumeUpdatedAt,
+          footerBrandName:
+            data.footerBrandName || INITIAL_STATE.footerBrandName,
+          footerDescription:
+            data.footerDescription || INITIAL_STATE.footerDescription,
+          footerQuickLinksHeading:
+            data.footerQuickLinksHeading ||
+            INITIAL_STATE.footerQuickLinksHeading,
+          footerSocialLinksHeading:
+            data.footerSocialLinksHeading ||
+            INITIAL_STATE.footerSocialLinksHeading,
+          footerQuickLinks:
+            data.footerQuickLinks && data.footerQuickLinks.length > 0
+              ? data.footerQuickLinks
+              : DEFAULT_QUICK_LINKS,
+          footerCopyright:
+            data.footerCopyright || INITIAL_STATE.footerCopyright,
         });
       })
       .catch((err) => {
@@ -225,6 +275,10 @@ export default function SiteTextsTab({ showToast, onPreview }: Props) {
       const cleanedBadges = (form.whyLeft.badges || []).filter(
         (b) => b.title.trim() || b.subtitle.trim(),
       );
+      const cleanedQuickLinks = (form.footerQuickLinks || [])
+        .map((l) => ({ label: l.label.trim(), href: l.href.trim() }))
+        .filter((l) => l.label && l.href);
+
       await updateSiteContent({
         hero: form.hero,
         aboutCard: form.aboutCard,
@@ -238,6 +292,17 @@ export default function SiteTextsTab({ showToast, onPreview }: Props) {
         resumeUrl: form.resumeUrl?.trim() || "/resume/resume.pdf",
         resumeFileName:
           form.resumeFileName?.trim() || "Tarif_Hasan_Samin_Resume.pdf",
+        footerBrandName: form.footerBrandName?.trim() || "SAMIN",
+        footerDescription: form.footerDescription?.trim() || "",
+        footerQuickLinksHeading:
+          form.footerQuickLinksHeading?.trim() || "QUICK LINKS",
+        footerSocialLinksHeading:
+          form.footerSocialLinksHeading?.trim() || "SOCIAL LINKS",
+        footerQuickLinks:
+          cleanedQuickLinks.length > 0 ? cleanedQuickLinks : DEFAULT_QUICK_LINKS,
+        footerCopyright:
+          form.footerCopyright?.trim() ||
+          "Copyright © {year} by SAMIN | All Rights Reserved.",
       });
       showToast("success", "Site texts saved successfully.");
     } catch (err) {
@@ -935,6 +1000,244 @@ export default function SiteTextsTab({ showToast, onPreview }: Props) {
                 placeholder="+8801788209907 or https://wa.me/8801788209907"
                 className={inputCls}
               />
+            </div>
+          </div>
+        </div>
+      </CollapsibleCard>
+
+      <CollapsibleCard
+        title="Footer"
+        description="Brand name, tagline, Quick Links list, Social Links heading, and dynamic {year} copyright."
+        open={openSections.footer}
+        onToggle={() => toggleSection("footer")}
+      >
+        <div className="space-y-5">
+          {onPreview && (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  const previewSocials = contactData.socials.map((s) => {
+                    if (s.id === "github")
+                      return {
+                        ...s,
+                        href: form.contact.githubUrl || s.href,
+                      };
+                    if (s.id === "linkedin")
+                      return {
+                        ...s,
+                        href: form.contact.linkedinUrl || s.href,
+                      };
+                    if (s.id === "facebook")
+                      return {
+                        ...s,
+                        href: form.contact.facebookUrl || s.href,
+                      };
+                    return s;
+                  });
+                  onPreview({
+                    kind: "footer",
+                    data: {
+                      brandName: form.footerBrandName || "SAMIN",
+                      description: form.footerDescription || "",
+                      quickLinksHeading:
+                        form.footerQuickLinksHeading || "QUICK LINKS",
+                      socialLinksHeading:
+                        form.footerSocialLinksHeading || "SOCIAL LINKS",
+                      quickLinks:
+                        form.footerQuickLinks &&
+                        form.footerQuickLinks.length > 0
+                          ? form.footerQuickLinks
+                          : DEFAULT_QUICK_LINKS,
+                      socials: previewSocials,
+                      copyright: formatFooterCopyright(form.footerCopyright),
+                    },
+                  });
+                }}
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-3 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-400/20"
+              >
+                <HiOutlineEye size={15} />
+                <span>Preview Footer</span>
+              </button>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <label className={labelCls}>Brand Name</label>
+              <input
+                type="text"
+                value={form.footerBrandName || ""}
+                onChange={(e) =>
+                  setForm({ ...form, footerBrandName: e.target.value })
+                }
+                placeholder="SAMIN"
+                className={inputCls}
+              />
+            </div>
+
+            <div>
+              <label className={labelCls}>Social Links Heading</label>
+              <input
+                type="text"
+                value={form.footerSocialLinksHeading || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    footerSocialLinksHeading: e.target.value,
+                  })
+                }
+                placeholder="SOCIAL LINKS"
+                className={inputCls}
+              />
+              <p className="mt-1 text-[11px] text-slate-400">
+                GitHub, LinkedIn, and Facebook URLs sync automatically from{" "}
+                <strong className="text-slate-300">Contact Me &amp; Socials</strong>.
+              </p>
+            </div>
+
+            <div className="md:col-span-2">
+              <label className={labelCls}>Footer Description</label>
+              <textarea
+                rows={2}
+                value={form.footerDescription || ""}
+                onChange={(e) =>
+                  setForm({ ...form, footerDescription: e.target.value })
+                }
+                className={inputCls}
+              />
+            </div>
+
+            <div>
+              <label className={labelCls}>Quick Links Heading</label>
+              <input
+                type="text"
+                value={form.footerQuickLinksHeading || ""}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    footerQuickLinksHeading: e.target.value,
+                  })
+                }
+                placeholder="QUICK LINKS"
+                className={inputCls}
+              />
+            </div>
+
+            <div>
+              <label className={labelCls}>Copyright Text</label>
+              <input
+                type="text"
+                value={form.footerCopyright || ""}
+                onChange={(e) =>
+                  setForm({ ...form, footerCopyright: e.target.value })
+                }
+                placeholder="Copyright © {year} by SAMIN | All Rights Reserved."
+                className={inputCls}
+              />
+              <p className="mt-1 text-[11px] text-slate-400">
+                Use <code className="text-cyan-300">{"{year}"}</code> to render
+                the current year dynamically (
+                {new Date().getFullYear()}).
+              </p>
+            </div>
+          </div>
+
+          {/* Editable Quick Links */}
+          <div className="rounded-xl border border-white/10 bg-[#0f172a]/70 p-4">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                Quick Links ({(form.footerQuickLinks || []).length})
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  setForm({
+                    ...form,
+                    footerQuickLinks: [
+                      ...(form.footerQuickLinks || []),
+                      { label: "", href: "/#" },
+                    ],
+                  })
+                }
+                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-cyan-400/40 bg-cyan-400/10 px-3 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-400/20"
+              >
+                <HiOutlinePlus size={14} />
+                <span>Add Link</span>
+              </button>
+            </div>
+
+            <div className="space-y-2.5">
+              {(form.footerQuickLinks || []).map((link, idx) => (
+                <div
+                  key={idx}
+                  className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]"
+                >
+                  <input
+                    type="text"
+                    placeholder="Label (e.g. Projects)"
+                    value={link.label}
+                    onChange={(e) => {
+                      const next = [...(form.footerQuickLinks || [])];
+                      next[idx] = { ...next[idx], label: e.target.value };
+                      setForm({ ...form, footerQuickLinks: next });
+                    }}
+                    className={inputCls}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Href (e.g. /#projects or /blogs)"
+                    value={link.href}
+                    onChange={(e) => {
+                      const next = [...(form.footerQuickLinks || [])];
+                      next[idx] = { ...next[idx], href: e.target.value };
+                      setForm({ ...form, footerQuickLinks: next });
+                    }}
+                    className={inputCls}
+                  />
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={idx === 0}
+                      onClick={() => {
+                        const next = [...(form.footerQuickLinks || [])];
+                        [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                        setForm({ ...form, footerQuickLinks: next });
+                      }}
+                      title="Move up"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-300 disabled:opacity-30"
+                    >
+                      <HiOutlineArrowUp size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === (form.footerQuickLinks || []).length - 1}
+                      onClick={() => {
+                        const next = [...(form.footerQuickLinks || [])];
+                        [next[idx + 1], next[idx]] = [next[idx], next[idx + 1]];
+                        setForm({ ...form, footerQuickLinks: next });
+                      }}
+                      title="Move down"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-300 disabled:opacity-30"
+                    >
+                      <HiOutlineArrowDown size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = (form.footerQuickLinks || []).filter(
+                          (_, i) => i !== idx,
+                        );
+                        setForm({ ...form, footerQuickLinks: next });
+                      }}
+                      title="Remove link"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-red-400/30 bg-red-500/10 text-red-300 transition hover:border-red-400 hover:bg-red-500/20"
+                    >
+                      <HiOutlineTrash size={14} />
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

@@ -6,12 +6,15 @@ import Timeline from "@/components/timeline/Timeline";
 import { Reveal } from "@/components/ui/Reveal";
 import { experienceData } from "@/data/experience";
 
-export default function Experience() {
-  const timelineItems = experienceData.map((item) => ({
+export default function Experience({ items }) {
+  const source = items && items.length > 0 ? items : experienceData;
+  const timelineItems = source.map((item) => ({
     id: item.id,
     title: item.role,
-    subtitle: item.company,
+    subtitle: [item.company, item.location].filter(Boolean).join(" • "),
     meta: item.duration,
+    badge: item.employmentType || undefined,
+    description: item.description || undefined,
     responsibilities: item.responsibilities,
   }));
 

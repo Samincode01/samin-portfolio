@@ -6,14 +6,16 @@ import Timeline from "@/components/timeline/Timeline";
 import { Reveal } from "@/components/ui/Reveal";
 import { educationData } from "@/data/education";
 
-export default function Education() {
-  const timelineItems = educationData.map((item) => ({
+export default function Education({ items }) {
+  const source = items && items.length > 0 ? items : educationData;
+  const timelineItems = source.map((item) => ({
     id: item.id,
     title: item.degree,
-    subtitle: item.institute,
+    subtitle: [item.institute, item.location].filter(Boolean).join(" • "),
     meta: item.session,
-    badge: item.cgpa,
-    description: item.description,
+    badge: item.cgpa || undefined,
+    description: item.description || undefined,
+    responsibilities: item.highlights?.length ? item.highlights : undefined,
   }));
 
   return (

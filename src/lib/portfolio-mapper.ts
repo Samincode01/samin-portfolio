@@ -1,6 +1,9 @@
 import {
   resolveResumeUrl,
   type ApiBlog,
+  type ApiEducation,
+  type ApiExperience,
+  type ApiFooterQuickLink,
   type ApiPortfolioData,
   type ApiProject,
   type ApiService,
@@ -21,6 +24,10 @@ import { whyWorkWithMeData } from "@/data/whyWorkWithMe";
 import { blogsData, getFeaturedBlogs, type Blog } from "@/data/blogs";
 import { contactData } from "@/data/contactData";
 import { skillCategories as defaultSkillCategories } from "@/data/skills";
+import { experienceData as defaultExperienceData } from "@/data/experience";
+import { educationData as defaultEducationData } from "@/data/education";
+import { navLinks } from "@/data/navLinks";
+import { siteData } from "@/data/site";
 
 export function splitTwoToneTitle(
   fullTitle: string | undefined,
@@ -229,10 +236,133 @@ export function groupApiSkills(apiSkills?: ApiSkill[]): HydratedSkillCategory[] 
   });
 }
 
+export type HydratedExperience = {
+  id: string;
+  company: string;
+  role: string;
+  duration: string;
+  location?: string;
+  employmentType?: string;
+  description?: string;
+  responsibilities: string[];
+  technologies?: string[];
+};
+
+export type HydratedEducation = {
+  id: string;
+  degree: string;
+  institute: string;
+  session: string;
+  location?: string;
+  cgpa?: string;
+  description?: string;
+  highlights?: string[];
+};
+
+export type HydratedFooter = {
+  brandName: string;
+  description: string;
+  quickLinksHeading: string;
+  socialLinksHeading: string;
+  quickLinks: ApiFooterQuickLink[];
+  socials: typeof contactData.socials;
+  copyright: string;
+};
+
+export function mapApiExperiences(
+  apiExperiences?: ApiExperience[],
+): HydratedExperience[] {
+  const visible = (apiExperiences || []).filter((e) => e.isVisible !== false);
+  if (visible.length === 0) return defaultExperienceData;
+  return [...visible]
+    .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
+    .map((e) => ({
+      id: e._id,
+      company: e.company,
+      role: e.role,
+      duration: e.duration,
+      location: e.location,
+      employmentType: e.employmentType,
+      description: e.description,
+      responsibilities: Array.isArray(e.responsibilities)
+        ? e.responsibilities
+        : [],
+      technologies: Array.isArray(e.technologies) ? e.technologies : [],
+    }));
+}
+
+export function mapApiEducation(
+  apiEducation?: ApiEducation[],
+): HydratedEducation[] {
+  const visible = (apiEducation || []).filter((e) => e.isVisible !== false);
+  if (visible.length === 0) return defaultEducationData;
+  return [...visible]
+    .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
+    .map((e) => ({
+      id: e._id,
+      degree: e.degree,
+      institute: e.institute,
+      session: e.session,
+      location: e.location,
+      cgpa: e.cgpa,
+      description: e.description,
+      highlights: Array.isArray(e.highlights) ? e.highlights : [],
+    }));
+}
+
+export function formatFooterCopyright(template?: string): string {
+  const year = String(new Date().getFullYear());
+  const raw = template?.trim() || siteData.copyright;
+  return raw.replace(/\{year\}/gi, year);
+}
+
+export function mapFooterData(sc: ApiSiteContent | null): HydratedFooter {
+  const defaultQuickLinks: ApiFooterQuickLink[] = navLinks.map((l) => ({
+    label: l.label,
+    href: `/#${l.id}`,
+  }));
+
+  const githubHref =
+    sc?.contact?.githubUrl ||
+    contactData.socials.find((s) => s.id === "github")?.href ||
+    "https://github.com/Samincode01";
+  const linkedinHref =
+    sc?.contact?.linkedinUrl ||
+    contactData.socials.find((s) => s.id === "linkedin")?.href ||
+    "https://www.linkedin.com/in/tarif-hasan-samin/";
+  const facebookHref =
+    sc?.contact?.facebookUrl ||
+    contactData.socials.find((s) => s.id === "facebook")?.href ||
+    "https://www.facebook.com/tarif.hasan.samin";
+
+  const socials = contactData.socials.map((s) => {
+    if (s.id === "github") return { ...s, href: githubHref };
+    if (s.id === "linkedin") return { ...s, href: linkedinHref };
+    if (s.id === "facebook") return { ...s, href: facebookHref };
+    return s;
+  });
+
+  return {
+    brandName: sc?.footerBrandName?.trim() || siteData.brand,
+    description: sc?.footerDescription?.trim() || siteData.tagline,
+    quickLinksHeading: sc?.footerQuickLinksHeading?.trim() || "Quick Links",
+    socialLinksHeading: sc?.footerSocialLinksHeading?.trim() || "Social Links",
+    quickLinks:
+      sc?.footerQuickLinks && sc.footerQuickLinks.length > 0
+        ? sc.footerQuickLinks
+        : defaultQuickLinks,
+    socials,
+    copyright: formatFooterCopyright(sc?.footerCopyright),
+  };
+}
+
 export type HydratedPortfolio = {
   hero: typeof heroData & { resumeFileName?: string };
   aboutProfile: typeof aboutProfile;
   skillCategories: HydratedSkillCategory[];
+  experiences: HydratedExperience[];
+  education: HydratedEducation[];
+  footer: HydratedFooter;
   servicesHeader: { prefix: string; accent: string; subtitle?: string };
   services: typeof servicesData;
   projectsHeader: { prefix: string; accent: string; subtitle: string };
@@ -412,11 +542,17 @@ export function hydratePortfolio(
   };
 
   const skillCategories = groupApiSkills(apiData?.skills);
+  const experiences = mapApiExperiences(apiData?.experiences);
+  const education = mapApiEducation(apiData?.education);
+  const footer = mapFooterData(sc);
 
   return {
     hero,
     aboutProfile: about,
     skillCategories,
+    experiences,
+    education,
+    footer,
     servicesHeader,
     services,
     projectsHeader,

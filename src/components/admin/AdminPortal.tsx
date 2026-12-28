@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   HiArrowLeftOnRectangle,
+  HiOutlineAcademicCap,
   HiOutlineArrowTopRightOnSquare,
   HiOutlineBars3,
   HiOutlineBriefcase,
@@ -11,6 +12,7 @@ import {
   HiOutlineCheckCircle,
   HiOutlineChevronDoubleLeft,
   HiOutlineChevronDoubleRight,
+  HiOutlineClock,
   HiOutlineDocumentText,
   HiOutlineExclamationCircle,
   HiOutlineFolder,
@@ -23,6 +25,8 @@ import {
 import { signIn, signOut, useSession } from "@/lib/auth-client";
 import {
   getAdminBlogs,
+  getAdminEducation,
+  getAdminExperiences,
   getAdminProjects,
   getAdminServices,
   getAdminSkills,
@@ -35,6 +39,8 @@ import ServicesTab from "@/components/admin/ServicesTab";
 import WhyWorkTab from "@/components/admin/WhyWorkTab";
 import BlogsTab from "@/components/admin/BlogsTab";
 import SkillsTab from "@/components/admin/SkillsTab";
+import ExperienceTab from "@/components/admin/ExperienceTab";
+import EducationTab from "@/components/admin/EducationTab";
 import UsersTab from "@/components/admin/UsersTab";
 import PreviewModal, { type PreviewTarget } from "@/components/admin/PreviewModal";
 import { cn } from "@/lib/cn";
@@ -42,6 +48,8 @@ import { cn } from "@/lib/cn";
 type TabId =
   | "site-texts"
   | "skills"
+  | "experience"
+  | "education"
   | "projects"
   | "services"
   | "why-work"
@@ -55,6 +63,8 @@ export type ToastMessage = {
 
 type Counts = {
   skills: number;
+  experiences: number;
+  education: number;
   projects: number;
   services: number;
   whyWork: number;
@@ -113,6 +123,18 @@ const NAV_ITEMS: {
     icon: HiOutlineChartBar,
   },
   {
+    id: "experience",
+    label: "Experience",
+    countKey: "experiences",
+    icon: HiOutlineClock,
+  },
+  {
+    id: "education",
+    label: "Education",
+    countKey: "education",
+    icon: HiOutlineAcademicCap,
+  },
+  {
     id: "projects",
     label: "Projects",
     countKey: "projects",
@@ -161,6 +183,8 @@ export default function AdminPortal() {
   const [previewTarget, setPreviewTarget] = useState<PreviewTarget | null>(null);
   const [counts, setCounts] = useState<Counts>({
     skills: 0,
+    experiences: 0,
+    education: 0,
     projects: 0,
     services: 0,
     whyWork: 0,
@@ -183,8 +207,10 @@ export default function AdminPortal() {
 
   const refreshCounts = useCallback(async () => {
     try {
-      const [sk, p, s, w, b, u] = await Promise.all([
+      const [sk, exp, edu, p, s, w, b, u] = await Promise.all([
         getAdminSkills().catch(() => []),
+        getAdminExperiences().catch(() => []),
+        getAdminEducation().catch(() => []),
         getAdminProjects().catch(() => []),
         getAdminServices().catch(() => []),
         getAdminWhyWorkWithMe().catch(() => []),
@@ -193,6 +219,8 @@ export default function AdminPortal() {
       ]);
       setCounts({
         skills: sk.length,
+        experiences: exp.length,
+        education: edu.length,
         projects: p.length,
         services: s.length,
         whyWork: w.length,
@@ -209,15 +237,19 @@ export default function AdminPortal() {
     let active = true;
     Promise.all([
       getAdminSkills().catch(() => []),
+      getAdminExperiences().catch(() => []),
+      getAdminEducation().catch(() => []),
       getAdminProjects().catch(() => []),
       getAdminServices().catch(() => []),
       getAdminWhyWorkWithMe().catch(() => []),
       getAdminBlogs().catch(() => []),
       getAdminUsers().catch(() => ({ allowedUsers: [], registeredUsers: [] })),
-    ]).then(([sk, p, s, w, b, u]) => {
+    ]).then(([sk, exp, edu, p, s, w, b, u]) => {
       if (active) {
         setCounts({
           skills: sk.length,
+          experiences: exp.length,
+          education: edu.length,
           projects: p.length,
           services: s.length,
           whyWork: w.length,
@@ -573,6 +605,20 @@ export default function AdminPortal() {
             )}
             {activeTab === "skills" && (
               <SkillsTab
+                showToast={showToast}
+                onPreview={setPreviewTarget}
+                onCountChange={refreshCounts}
+              />
+            )}
+            {activeTab === "experience" && (
+              <ExperienceTab
+                showToast={showToast}
+                onPreview={setPreviewTarget}
+                onCountChange={refreshCounts}
+              />
+            )}
+            {activeTab === "education" && (
+              <EducationTab
                 showToast={showToast}
                 onPreview={setPreviewTarget}
                 onCountChange={refreshCounts}

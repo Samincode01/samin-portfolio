@@ -12,9 +12,12 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import ServiceCard from "@/components/services/ServiceCard";
 import SkillItem from "@/components/skills/SkillItem";
 import ContactCard from "@/components/contact/ContactCard";
+import TimelineItem from "@/components/timeline/TimelineItem";
+import Footer from "@/components/footer/Footer";
 import SocialIconList from "@/components/ui/SocialIconList";
 import AccentText from "@/components/ui/AccentText";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import type { HydratedFooter } from "@/lib/portfolio-mapper";
 import TechBadge from "@/components/ui/TechBadge";
 import { DynamicIcon } from "@/lib/icons";
 import { estimateReadingTime, formatBlogDate } from "@/lib/portfolio-mapper";
@@ -85,6 +88,34 @@ export type PreviewTarget =
         whatsappLabel: string;
         whatsappNumber: string;
       };
+    }
+  | {
+      kind: "experience";
+      data: {
+        role: string;
+        company: string;
+        duration: string;
+        location?: string;
+        employmentType?: string;
+        description?: string;
+        responsibilities: string[];
+      };
+    }
+  | {
+      kind: "education";
+      data: {
+        degree: string;
+        institute: string;
+        session: string;
+        location?: string;
+        cgpa?: string;
+        description?: string;
+        highlights?: string[];
+      };
+    }
+  | {
+      kind: "footer";
+      data: HydratedFooter;
     };
 
 type PreviewModalProps = {
@@ -330,6 +361,49 @@ export default function PreviewModal({ target, onClose }: PreviewModalProps) {
                 </div>
               );
             })()}
+
+            {target.kind === "experience" && (
+              <ul className="mx-auto max-w-3xl list-none p-0">
+                <TimelineItem
+                  title={target.data.role}
+                  subtitle={[target.data.company, target.data.location]
+                    .filter(Boolean)
+                    .join(" • ")}
+                  meta={target.data.duration}
+                  badge={target.data.employmentType || undefined}
+                  description={target.data.description || undefined}
+                  responsibilities={target.data.responsibilities}
+                  variant="card"
+                  isLast
+                />
+              </ul>
+            )}
+
+            {target.kind === "education" && (
+              <ul className="mx-auto max-w-3xl list-none p-0">
+                <TimelineItem
+                  title={target.data.degree}
+                  subtitle={[target.data.institute, target.data.location]
+                    .filter(Boolean)
+                    .join(" • ")}
+                  meta={target.data.session}
+                  badge={target.data.cgpa || undefined}
+                  description={target.data.description || undefined}
+                  responsibilities={
+                    target.data.highlights?.length
+                      ? target.data.highlights
+                      : undefined
+                  }
+                  isLast
+                />
+              </ul>
+            )}
+
+            {target.kind === "footer" && (
+              <div className="overflow-hidden rounded-2xl border border-white/10">
+                <Footer data={target.data} hideBackToTop />
+              </div>
+            )}
 
             {target.kind === "blog" && (() => {
               const blocks = (target.data.content || target.data.excerpt || "")

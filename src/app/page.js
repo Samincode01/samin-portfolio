@@ -81,8 +81,8 @@ export default async function Home() {
         <About profile={portfolio.aboutProfile} />
         <Skills categories={portfolio.skillCategories} />
         <WhatIBuild />
-        <Education />
-        <Experience />
+        <Education items={portfolio.education} />
+        <Experience items={portfolio.experiences} />
         <Services
           services={portfolio.services}
           header={portfolio.servicesHeader}

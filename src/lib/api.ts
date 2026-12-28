@@ -39,6 +39,11 @@ export type ApiWhyBadge = {
   subtitle: string;
 };
 
+export type ApiFooterQuickLink = {
+  label: string;
+  href: string;
+};
+
 export type ApiSiteContent = {
   _id?: string;
   hero: ApiHeroContent;
@@ -71,6 +76,12 @@ export type ApiSiteContent = {
   resumeFileName?: string;
   resumeSize?: number;
   resumeUpdatedAt?: string;
+  footerBrandName?: string;
+  footerDescription?: string;
+  footerQuickLinksHeading?: string;
+  footerSocialLinksHeading?: string;
+  footerQuickLinks?: ApiFooterQuickLink[];
+  footerCopyright?: string;
   createdAt?: string;
   updatedAt?: string;
 };
@@ -182,6 +193,66 @@ export type ApiSkillPayload = {
   order?: number;
 };
 
+export type ApiExperience = {
+  _id: string;
+  role: string;
+  company: string;
+  duration: string;
+  location?: string;
+  employmentType?: string;
+  description?: string;
+  responsibilities: string[];
+  technologies: string[];
+  isCurrent: boolean;
+  isVisible: boolean;
+  order?: number;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+export type ApiExperiencePayload = {
+  role: string;
+  company: string;
+  duration: string;
+  location?: string;
+  employmentType?: string;
+  description?: string;
+  responsibilities: string[];
+  technologies: string[];
+  isCurrent: boolean;
+  isVisible?: boolean;
+  order?: number;
+};
+
+export type ApiEducation = {
+  _id: string;
+  degree: string;
+  institute: string;
+  session: string;
+  location?: string;
+  cgpa?: string;
+  description?: string;
+  highlights: string[];
+  isCurrent: boolean;
+  isVisible: boolean;
+  order?: number;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+export type ApiEducationPayload = {
+  degree: string;
+  institute: string;
+  session: string;
+  location?: string;
+  cgpa?: string;
+  description?: string;
+  highlights: string[];
+  isCurrent: boolean;
+  isVisible?: boolean;
+  order?: number;
+};
+
 export type ApiPortfolioData = {
   siteContent: ApiSiteContent | null;
   featuredProjects: ApiProject[];
@@ -190,6 +261,8 @@ export type ApiPortfolioData = {
   whyWorkWithMe: ApiWhyWorkItem[];
   recentBlogs: ApiBlog[];
   skills?: ApiSkill[];
+  experiences?: ApiExperience[];
+  education?: ApiEducation[];
 };
 
 async function apiFetch<T>(
@@ -433,6 +506,72 @@ export async function updateSkill(
 
 export async function deleteSkill(id: string): Promise<void> {
   await apiFetch<unknown>(`/api/admin/skills/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+}
+
+// Experience
+export async function getAdminExperiences(): Promise<ApiExperience[]> {
+  return apiFetch<ApiExperience[]>("/api/admin/experiences");
+}
+
+export async function createExperience(
+  payload: ApiExperiencePayload,
+): Promise<ApiExperience> {
+  return apiFetch<ApiExperience>("/api/admin/experiences", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateExperience(
+  id: string,
+  payload: Partial<ApiExperiencePayload>,
+): Promise<ApiExperience> {
+  return apiFetch<ApiExperience>(
+    `/api/admin/experiences/${encodeURIComponent(id)}`,
+    {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export async function deleteExperience(id: string): Promise<void> {
+  await apiFetch<unknown>(`/api/admin/experiences/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+}
+
+// Education
+export async function getAdminEducation(): Promise<ApiEducation[]> {
+  return apiFetch<ApiEducation[]>("/api/admin/education");
+}
+
+export async function createEducation(
+  payload: ApiEducationPayload,
+): Promise<ApiEducation> {
+  return apiFetch<ApiEducation>("/api/admin/education", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateEducation(
+  id: string,
+  payload: Partial<ApiEducationPayload>,
+): Promise<ApiEducation> {
+  return apiFetch<ApiEducation>(
+    `/api/admin/education/${encodeURIComponent(id)}`,
+    {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export async function deleteEducation(id: string): Promise<void> {
+  await apiFetch<unknown>(`/api/admin/education/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
 }

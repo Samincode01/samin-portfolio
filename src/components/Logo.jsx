@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Logo() {
+export default function Logo({ brandName = "SAMIN" } = {}) {
   return (
     <Link
       href="/#home"
       className="flex shrink-0 items-center gap-2 sm:gap-2.5"
-      aria-label="SAMIN home"
+      aria-label={`${brandName} home`}
     >
       <Image
         src="/images/developer_logo.png"
-        alt="SAMIN Logo"
+        alt={`${brandName} Logo`}
         width={36}
         height={36}
         priority
@@ -18,7 +18,7 @@ export default function Logo() {
       />
 
       <span className="text-lg font-bold uppercase tracking-[0.12em] text-white sm:text-xl">
-        SAMIN
+        {brandName}
       </span>
     </Link>
   );
